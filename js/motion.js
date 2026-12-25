@@ -1,7 +1,7 @@
 // The page's own movement: the honeycomb, the name, and the devices that turn towards the visitor.
-import { Field } from './field.js?v=3';
-import './drill.js?v=3';
-import './map.js?v=3';
+import { Field, party } from './field.js?v=4';
+import './drill.js?v=4';
+import './map.js?v=4';
 
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const touch = matchMedia('(hover: none)').matches;
@@ -16,7 +16,8 @@ document.addEventListener('island', ({ detail: { color, power } }) => sky.ring(.
 document.addEventListener('island-won', ({ detail: { color, called } }) => {
   const at = middle();
   sky.ring(...at, color, 1, 1300);
-  sky.party(...at, called ? ['#ff5a5f', '#ffb400', '#a06bff', '#1f5eff', '#19c6d1'] : [color]);
+  const b = document.getElementById('board').getBoundingClientRect();
+  if (called) party(b.left + b.width / 2, b.top + b.height / 2, ['#ff5a5f', '#ffb400', '#a06bff', '#1f5eff', '#19c6d1']);
 });
 
 /* The name: letters get lighter and rise near the pointer, and a wave runs through them now and then. */

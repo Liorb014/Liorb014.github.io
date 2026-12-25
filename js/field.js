@@ -21,7 +21,6 @@ export class Field {
     host.prepend(this.canvas);
     this.ctx = this.canvas.getContext('2d');
     this.rings = [];
-    this.bits = [];
     this.pointer = null;
     this.seen = false;
     this.running = false;
@@ -84,16 +83,6 @@ export class Field {
     this.wake();
   }
 
-  /** The winner's party: tiles in their colour fly out from a point. */
-  party(x, y, colors) {
-    if (still || !this.seen) return;
-    for (let i = 0; i < (touch ? 60 : 110); i++) {
-      const [a, v] = [Math.random() * Math.PI * 2, 200 + Math.random() * 620];
-      this.bits.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 320, s: 5 + Math.random() * 11, t: Math.random() * 6, vt: (Math.random() - 0.5) * 9, c: colors[i % colors.length], life: 1 });
-    }
-    this.wake();
-  }
-
   wake() {
     if (this.running || !this.seen || document.hidden || still) return;
     this.running = true;
@@ -120,16 +109,6 @@ export class Field {
       }
       if (cell.e > 0.012) live = true;
     }
-    for (const b of this.bits) {
-      b.vy += 900 * dt;
-      b.vx *= 1 - 0.9 * dt;
-      b.x += b.vx * dt;
-      b.y += b.vy * dt;
-      b.t += b.vt * dt;
-      b.life -= dt / 2.4;
-    }
-    this.bits = this.bits.filter((b) => b.life > 0 && b.y < this.h + 30);
-    if (this.bits.length) live = true;
     this.paint();
     if (live && this.seen && !document.hidden) requestAnimationFrame((t) => this.frame(t));
     else this.running = false;
@@ -153,13 +132,45 @@ export class Field {
       ctx.fillStyle = `rgba(${c[0]},${c[1]},${c[2]},${(e * this.strong).toFixed(3)})`;
       ctx.fill(HEX);
     }
-    for (const b of this.bits) {
+  }
+}
+
+/** The winner's party: tiles fly out over the page from a point in the window, and the canvas goes away with the last one. */
+export function party(x, y, colors) {
+  if (still || document.hidden) return;
+  const canvas = document.createElement('canvas');
+  canvas.className = 'party';
+  canvas.setAttribute('aria-hidden', 'true');
+  const dpr = Math.min(devicePixelRatio || 1, 1.5);
+  const [w, h] = [innerWidth, innerHeight];
+  [canvas.width, canvas.height] = [w * dpr, h * dpr];
+  document.body.append(canvas);
+  const ctx = canvas.getContext('2d');
+  let bits = Array.from({ length: touch ? 70 : 120 }, (_, i) => {
+    const [a, v] = [Math.random() * Math.PI * 2, 160 + Math.random() * 640];
+    return { x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 360, s: 5 + Math.random() * 10, t: Math.random() * 6, vt: (Math.random() - 0.5) * 9, c: colors[i % colors.length], life: 1 };
+  });
+  let last = performance.now();
+  const frame = (now) => {
+    const dt = Math.min(0.05, Math.max(0, (now - last) / 1000));
+    last = now;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (const b of bits) {
+      b.vy += 900 * dt;
+      b.vx *= 1 - 0.9 * dt;
+      b.x += b.vx * dt;
+      b.y += b.vy * dt;
+      b.t += b.vt * dt;
+      b.life -= dt / 2.6;
       const [cos, sin, s] = [Math.cos(b.t), Math.sin(b.t), b.s * dpr];
       ctx.setTransform(cos * s, sin * s, -sin * s * 0.7, cos * s * 0.7, b.x * dpr, b.y * dpr);
-      ctx.globalAlpha = Math.min(1, b.life * 2);
+      ctx.globalAlpha = Math.max(0, Math.min(1, b.life * 2));
       ctx.fillStyle = b.c;
       ctx.fill(HEX);
     }
-    ctx.globalAlpha = 1;
-  }
+    bits = bits.filter((b) => b.life > 0 && b.y < h + 30);
+    if (bits.length) requestAnimationFrame(frame); else canvas.remove();
+  };
+  requestAnimationFrame(frame);
 }
