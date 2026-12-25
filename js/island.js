@@ -73,9 +73,11 @@ function schedule(ms) {
 }
 
 async function start() {
-  const [g, ai, view] = await Promise.all([
+  const [g, ai, view, art] = await Promise.all([
     import('./island/game/game.js'), import('./island/game/ai.js'), import('./island/ui/board-view.js'),
+    import('./island/ui/art.js'),
   ]);
+  art.ensureArt(); // the little pictures on the harbour signs
   engine = { Game: g.Game, botStep: ai.botStep, renderBoard: view.renderBoard, LOOK_3D: view.LOOK_3D };
   begin(OPENING.seed, OPENING.map, OPENING.steps);
 

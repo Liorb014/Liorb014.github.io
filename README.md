@@ -10,4 +10,4 @@ To run it on your computer, serve this folder with any static server, for exampl
 python3 -m http.server 8000
 ```
 
-The page's structure is in `style.css`, and its colours, fonts and decoration are in `look.css`. The fonts are Plus Jakarta Sans and Geist Mono, under the SIL Open Font License (`fonts/OFL.txt`). The icons in `img/icons.svg` come from Simple Icons (CC0) and Bootstrap Icons (MIT).
+The page's structure is in `style.css`, its colours, fonts and decoration are in `look.css`, and the floating bar, the full-screen projects and the closing are in `mix.css`. The fonts are Plus Jakarta Sans and Geist Mono, under the SIL Open Font License (`fonts/OFL.txt`). The icons in `img/icons.svg` come from Simple Icons (CC0) and Bootstrap Icons (MIT).
