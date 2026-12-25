@@ -10,15 +10,16 @@
 <meta property="og:url" content="https://liorb014.github.io/">
 <meta property="og:title" content="Lior Biran, full-stack developer">
 <meta property="og:description" content="Four online multiplayer games, built from the rules engine to the deployment, plus web apps in Java, Python and React.">
-<meta property="og:image" content="https://liorb014.github.io/img/share.jpg">
+<meta property="og:image" content="https://liorb014.github.io/img/share-light.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="preload" href="fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="look.css?v=4">
 <link rel="stylesheet" href="island.css">
 </head>
 <body>
@@ -82,8 +83,8 @@
   <div class="wrap">
     <div class="title"><h2 id="h-projects">Projects</h2><p>Four games you can play right now, and the web apps around them. The games are on free servers, so a sleeping one takes about a minute to wake up.</p></div>
     <div class="grid">
-    <article class="card full rise" id="colonist-rush" aria-labelledby="h-colonist-rush">
-      <div class="shot"><picture><source media="(max-width: 640px)" srcset="img/colonist-rush-small.webp" width="1060" height="720"><img src="img/colonist-rush.webp" width="1389" height="868" loading="lazy" alt="A Colonist Rush game: the island in the middle, the player's cards below it, the other players' points and the game log beside it."></picture></div>
+    <article class="card full rise" id="colonist-rush" data-file="colonist-rush.ts" aria-labelledby="h-colonist-rush">
+      <div class="shot"><div class="duo"><div class="laptop"><div class="screen"><img src="img/colonist-rush.webp" width="1389" height="868" loading="lazy" alt="Colonist Rush on a computer: the island in the middle, the player's cards below it, the other players' points and the game log beside it."></div><i class="deck"></i></div><div class="phone"><img src="img/colonist-phone.webp" width="500" height="992" loading="lazy" alt="The same game on a phone."></div></div></div>
       <div class="body">
         <div class="name"><h3 id="h-colonist-rush">Colonist Rush</h3><span class="live">Live</span><span class="year">2026</span></div>
         <p class="what">A real-time strategy and trading game for 2 to 6 players, online or against AI bots. The island at the top of this page runs on its engine.</p>
@@ -92,8 +93,8 @@
         <details><summary>How it works<span class="vh">: Colonist Rush</span><svg class="i" aria-hidden="true"><use href="img/icons.svg#plus-lg"/></svg></summary><dl><div><dt>The rules run anywhere</dt><dd>The engine knows nothing about the page or the network, and its randomness comes from a seed, so any game can be replayed move by move.</dd></div><div><dt>Nobody loses a seat</dt><dd>Players reconnect by themselves. After 20 seconds a bot plays for them until they are back.</dd></div><div><dt>Updates don't end games</dt><dd>Before the old server stops, it hands every open room to the new one.</dd></div><div><dt>Bots test every map</dt><dd>242 tests, including full games of bots against bots, have to pass before anything goes live.</dd></div></dl></details>
       </div>
     </article>
-    <article class="card seven rise" id="oiltofly" aria-labelledby="h-oiltofly">
-      <div class="shot"><picture><source media="(max-width: 640px)" srcset="img/oiltofly-phone.webp" width="1080" height="725"><img src="img/oiltofly.webp" width="1500" height="648" loading="lazy" alt="The OilToFly world map at night: cities joined by coloured oil and flight routes."></picture></div>
+    <article class="card seven rise" id="oiltofly" data-file="oiltofly.py" aria-labelledby="h-oiltofly">
+      <div class="shot"><div class="duo"><div class="laptop"><div class="screen"><img src="img/oiltofly-laptop.webp" width="1920" height="1200" loading="lazy" alt="OilToFly on a computer: a night world map with coloured flight routes, the players' points, the card bank, tickets and the player's hand."></div><i class="deck"></i></div><div class="phone"><img src="img/oiltofly-phone-screen.webp" width="600" height="1300" loading="lazy" alt="The same game on a phone."></div></div></div>
       <div class="body">
         <div class="name"><h3 id="h-oiltofly">OilToFly</h3><span class="live">Live</span><span class="year">2026</span></div>
         <p class="what">An online board game for 2 to 5 players: claim oil and flight routes and connect cities on six maps.</p>
@@ -102,8 +103,8 @@
         <details><summary>How it works<span class="vh">: OilToFly</span><svg class="i" aria-hidden="true"><use href="img/icons.svg#plus-lg"/></svg></summary><dl><div><dt>The server decides</dt><dd>It checks every move and never sends one player's hidden cards, tickets or score to another.</dd></div><div><dt>Games survive a restart</dt><dd>The full game and its move history are saved, in SQLite on a laptop and PostgreSQL in production.</dd></div><div><dt>Bots at three levels</dt><dd>They fill empty seats, and take over for a player who leaves until that player returns.</dd></div><div><dt>Built to be run</dt><dd>Docker Compose with HTTPS and daily backups, Kubernetes manifests, rate limits, and a load test with hundreds of simulated players.</dd></div></dl></details>
       </div>
     </article>
-    <article class="card five rise" id="casino-81" aria-labelledby="h-casino-81">
-      <div class="shot"><img src="img/casino.webp" width="1189" height="850" loading="lazy" alt="The Casino 81 lobby in 3D: a player in a suit in front of giant red dice under a neon sign."></div>
+    <article class="card five rise" id="casino-81" data-file="casino-81.ts" aria-labelledby="h-casino-81">
+      <div class="shot"><div class="trio"><div class="phone"><img src="img/casino-face.webp" width="600" height="1229" loading="lazy" alt="Designing a character in Casino 81: hair, suit and colours."></div><div class="phone"><img src="img/casino-table.webp" width="600" height="1229" loading="lazy" alt="A blackjack table in Casino 81 with its dealer, seen from the player's eyes."></div><div class="phone"><img src="img/casino-hall.webp" width="600" height="1228" loading="lazy" alt="The Casino 81 hall in 3D."></div></div></div>
       <div class="body">
         <div class="name"><h3 id="h-casino-81">Casino 81</h3><span class="live">Live</span><span class="year">2026</span></div>
         <p class="what">A 3D casino you walk around in with friends, in the browser and on Android. Play chips only, never money.</p>
@@ -112,8 +113,8 @@
         <details><summary>How it works<span class="vh">: Casino 81</span><svg class="i" aria-hidden="true"><use href="img/icons.svg#plus-lg"/></svg></summary><dl><div><dt>Six games, one floor</dt><dd>Blackjack, poker, roulette, wheel of fortune, slots and a crash game. A new table opens when one fills up.</dd></div><div><dt>No peeking</dt><dd>The server never sends a hidden card to anyone who shouldn't see it.</dd></div><div><dt>A place to meet</dt><dd>Friends, groups, chat and voice calls, with characters each player designs.</dd></div></dl></details>
       </div>
     </article>
-    <article class="card five rise" id="quickmath" aria-labelledby="h-quickmath">
-      <div class="shot"><div class="sheet" id="sheet"><p class="q" id="q">247 + 385 = 632</p>
+    <article class="card five rise" id="quickmath" data-file="QuickMath.java" aria-labelledby="h-quickmath">
+      <div class="shot"><div class="sheet paper" id="sheet"><p class="q" id="q">247 + 385 = 632</p>
         <ol id="steps">
           <li><b>Write the numbers</b><span>247 = 200 (hundreds) + 40 (tens) + 7 (ones)</span><span>385 = 300 (hundreds) + 80 (tens) + 5 (ones)</span></li>
           <li><b>Combine the parts</b><span>Combine the ones: 7 + 5 = 12</span><span>Combine the tens: 40 + 80 = 120</span><span>Combine the hundreds: 200 + 300 = 500</span></li>
@@ -128,8 +129,8 @@
         <details><summary>How it works<span class="vh">: QuickMath</span><svg class="i" aria-hidden="true"><use href="img/icons.svg#plus-lg"/></svg></summary><dl><div><dt>Five levels</dt><dd>Basic, easy, medium, advanced, expert. The level moves with recent answers in each topic.</dd></div><div><dt>A tutor that stays local</dt><dd>Explanations stream in from a language model running on the same machine.</dd></div><div><dt>Also in it</dt><dd>Live progress pages for students and admins, Vite, Material UI and Ollama.</dd></div></dl></details>
       </div>
     </article>
-    <article class="card seven framed rise" id="secret-fingler" aria-labelledby="h-secret-fingler">
-      <div class="shot"><picture><source media="(max-width: 640px)" srcset="img/secret-fingler-phone.webp" width="1000" height="955"><img src="img/secret-fingler.webp" width="2000" height="1161" loading="lazy" alt="A Secret Fingler table: seven players around green felt, a vote on the new government, and the history of earlier rounds."></picture></div>
+    <article class="card seven rise" id="secret-fingler" data-file="secret-fingler.js" aria-labelledby="h-secret-fingler">
+      <div class="shot"><div class="duo"><div class="laptop"><div class="screen"><img src="img/fingler-laptop.webp" width="1600" height="1000" loading="lazy" alt="Secret Fingler on a computer: seven players around green felt, a vote on the new government, and the history of earlier rounds."></div><i class="deck"></i></div><div class="phone"><img src="img/fingler-phone.webp" width="600" height="1299" loading="lazy" alt="The same table on a phone."></div></div></div>
       <div class="body">
         <div class="name"><h3 id="h-secret-fingler">Secret Fingler</h3><span class="live">Live</span><span class="year">2026</span></div>
         <p class="what">A party game of secret roles for 5 to 12 players, with built-in voice chat for the arguing.</p>
@@ -138,8 +139,8 @@
         <details><summary>How it works<span class="vh">: Secret Fingler</span><svg class="i" aria-hidden="true"><use href="img/icons.svg#plus-lg"/></svg></summary><dl><div><dt>Group voice, browser to browser</dt><dd>Players talk to each other directly over WebRTC. The server only introduces them.</dd></div><div><dt>Rooms outlive the server</dt><dd>Games are saved in Redis, and players come back to their seat after an update.</dd></div><div><dt>3,000 games per test run</dt><dd>Every run plays thousands of simulated games against the rules.</dd></div></dl></details>
       </div>
     </article>
-    <article class="card seven rise" id="autoops" aria-labelledby="h-autoops">
-      <div class="shot"><ol class="flow">
+    <article class="card seven rise" id="autoops" data-file="autoops.py" aria-labelledby="h-autoops">
+      <div class="shot"><ol class="flow paper">
           <li><svg class="i" aria-hidden="true"><use href="img/icons.svg#prometheus"/></svg><b>Alert</b><span>Server down, high load or errors</span></li>
           <li><svg class="i" aria-hidden="true"><use href="img/icons.svg#eye"/></svg><b>Monitor</b><span>Opens an incident</span></li>
           <li><svg class="i" aria-hidden="true"><use href="img/icons.svg#stars"/></svg><b>Triage</b><span>Asks a language model for the cause</span></li>
@@ -154,13 +155,13 @@
         <details><summary>How it works<span class="vh">: AutoOps</span><svg class="i" aria-hidden="true"><use href="img/icons.svg#plus-lg"/></svg></summary><dl><div><dt>Monitor agent</dt><dd>Opens an incident, or recognises one that is already open.</dd></div><div><dt>Triage agent</dt><dd>Asks a language model how serious it is and what caused it.</dd></div><div><dt>Remediation agent</dt><dd>Restarts the pod when it knows the pattern, with permission for little else.</dd></div><div><dt>Everything on record</dt><dd>Every step is written to a log a person can read.</dd></div></dl></details>
       </div>
     </article>
-    <article class="card five rise" id="social-network" aria-labelledby="h-social-network">
-      <div class="shot"><table class="api"><caption class="vh">What the client can ask the server</caption>
+    <article class="card five rise" id="social-network" data-file="SocialNetwork.java" aria-labelledby="h-social-network">
+      <div class="shot"><div class="paper"><table class="api"><caption class="vh">What the client can ask the server</caption>
           <tr><th scope="row">Accounts</th><td><code>/register</code><code>/sign-in</code></td></tr>
           <tr><th scope="row">Posts</th><td><code>/upload-post</code><code>/get-feed</code></td></tr>
           <tr><th scope="row">People</th><td><code>/startFollow</code><code>/unFollow</code></td></tr>
           <tr><th scope="row">Profiles</th><td><code>/get-username</code><code>/get-avatar</code></td></tr>
-        </table></div>
+        </table></div></div>
       <div class="body">
         <div class="name"><h3 id="h-social-network">Social network</h3><span class="year">2024</span></div>
         <p class="what">Sign up, follow people, post and read a feed of what they wrote. A college project: a Spring Boot API with a React client.</p>
@@ -194,11 +195,11 @@
   <div class="wrap">
     <div class="title"><h2 id="h-skills">Skills</h2></div>
     <div class="skills">
-      <div class="group rise"><h3>Languages</h3><ul><li><svg class="i" aria-hidden="true"><use href="img/icons.svg#openjdk"/></svg>Java</li><li><svg class="i" aria-hidden="true"><use href="img/icons.svg#typescript"/></svg>TypeScript</li><li><svg class="i" aria-hidden="true"><use href="img/icons.svg#javascript"/></svg>JavaScript</li><li><svg class="i" aria-hidden="true"><use href="img/icons.svg#python"/></svg>Python</li><li><svg class="i" aria-hidden="true"><use href="img/icons.svg#c"/></svg>C</li><li><svg class="i" aria-hidden="true"><use href="img/icons.svg#cplusplus"/></svg>C++</li><li><svg class="i" aria-hidden="true"><use href="img/icons.svg#database"/></svg>SQL</li></ul></div>
-      <div class="group rise"><h3>Backend</h3><ul><li><svg class="i" aria-hidden="true"><use href="img/icons.svg#springboot"/></svg>Spring Boot</li><li><svg class="i" aria-hidden="true"><use href="img/icons.svg#hibernate"/></svg>Hibernate</li><li><svg class="i" aria-hidden="true"><use href="img/icons.svg#fastapi"/></svg>FastAPI</li><li><svg class="i" aria-hidden="true"><use href="img/icons.svg#nodedotjs"/></svg>Node.js</li><li><svg class="i" aria-hidden="true"><use href="img/icons.svg#braces"/></svg>REST</li><li><svg class="i" aria-hidden="true"><use href="img/icons.svg#broadcast"/></svg>WebSockets</li><li><svg class="i" aria-hidden="true"><use href="img/icons.svg#jsonwebtokens"/></svg>JWT</li></ul></div>
-      <div class="group rise"><h3>Frontend</h3><ul><li><svg class="i" aria-hidden="true"><use href="img/icons.svg#react"/></svg>React</li><li><svg class="i" aria-hidden="true"><use href="img/icons.svg#vite"/></svg>Vite</li><li><svg class="i" aria-hidden="true"><use href="img/icons.svg#html5"/></svg>HTML</li><li><svg class="i" aria-hidden="true"><use href="img/icons.svg#css"/></svg>CSS</li></ul></div>
-      <div class="group rise"><h3>Data</h3><ul><li><svg class="i" aria-hidden="true"><use href="img/icons.svg#postgresql"/></svg>PostgreSQL</li><li><svg class="i" aria-hidden="true"><use href="img/icons.svg#mysql"/></svg>MySQL</li><li><svg class="i" aria-hidden="true"><use href="img/icons.svg#sqlite"/></svg>SQLite</li><li><svg class="i" aria-hidden="true"><use href="img/icons.svg#redis"/></svg>Redis</li></ul></div>
-      <div class="group rise"><h3>DevOps and testing</h3><ul><li><svg class="i" aria-hidden="true"><use href="img/icons.svg#docker"/></svg>Docker</li><li><svg class="i" aria-hidden="true"><use href="img/icons.svg#kubernetes"/></svg>Kubernetes</li><li><svg class="i" aria-hidden="true"><use href="img/icons.svg#githubactions"/></svg>GitHub Actions</li><li><svg class="i" aria-hidden="true"><use href="img/icons.svg#git"/></svg>Git</li><li><svg class="i" aria-hidden="true"><use href="img/icons.svg#render"/></svg>Render</li><li><svg class="i" aria-hidden="true"><use href="img/icons.svg#pytest"/></svg>pytest</li><li><svg class="i" aria-hidden="true"><use href="img/icons.svg#vitest"/></svg>Vitest</li></ul></div>
+      <div class="group rise"><h3>Languages</h3><ul><li style="--c:#f08c1a"><svg class="i" aria-hidden="true"><use href="img/icons.svg#openjdk"/></svg>Java</li><li style="--c:#3b8ad8"><svg class="i" aria-hidden="true"><use href="img/icons.svg#typescript"/></svg>TypeScript</li><li style="--c:#e8c400"><svg class="i" aria-hidden="true"><use href="img/icons.svg#javascript"/></svg>JavaScript</li><li style="--c:#4b8bc8"><svg class="i" aria-hidden="true"><use href="img/icons.svg#python"/></svg>Python</li><li style="--c:#7f9bbd"><svg class="i" aria-hidden="true"><use href="img/icons.svg#c"/></svg>C</li><li style="--c:#2f7fc4"><svg class="i" aria-hidden="true"><use href="img/icons.svg#cplusplus"/></svg>C++</li><li><svg class="i" aria-hidden="true"><use href="img/icons.svg#database"/></svg>SQL</li></ul></div>
+      <div class="group rise"><h3>Backend</h3><ul><li style="--c:#6db33f"><svg class="i" aria-hidden="true"><use href="img/icons.svg#springboot"/></svg>Spring Boot</li><li style="--c:#b9a15c"><svg class="i" aria-hidden="true"><use href="img/icons.svg#hibernate"/></svg>Hibernate</li><li style="--c:#06a894"><svg class="i" aria-hidden="true"><use href="img/icons.svg#fastapi"/></svg>FastAPI</li><li style="--c:#5fa04e"><svg class="i" aria-hidden="true"><use href="img/icons.svg#nodedotjs"/></svg>Node.js</li><li><svg class="i" aria-hidden="true"><use href="img/icons.svg#braces"/></svg>REST</li><li><svg class="i" aria-hidden="true"><use href="img/icons.svg#broadcast"/></svg>WebSockets</li><li><svg class="i" aria-hidden="true"><use href="img/icons.svg#jsonwebtokens"/></svg>JWT</li></ul></div>
+      <div class="group rise"><h3>Frontend</h3><ul><li style="--c:#22b8dc"><svg class="i" aria-hidden="true"><use href="img/icons.svg#react"/></svg>React</li><li style="--c:#8b5cff"><svg class="i" aria-hidden="true"><use href="img/icons.svg#vite"/></svg>Vite</li><li style="--c:#e9582b"><svg class="i" aria-hidden="true"><use href="img/icons.svg#html5"/></svg>HTML</li><li style="--c:#9a5bd6"><svg class="i" aria-hidden="true"><use href="img/icons.svg#css"/></svg>CSS</li></ul></div>
+      <div class="group rise"><h3>Data</h3><ul><li style="--c:#5277e8"><svg class="i" aria-hidden="true"><use href="img/icons.svg#postgresql"/></svg>PostgreSQL</li><li style="--c:#3f8fc0"><svg class="i" aria-hidden="true"><use href="img/icons.svg#mysql"/></svg>MySQL</li><li style="--c:#2b93d8"><svg class="i" aria-hidden="true"><use href="img/icons.svg#sqlite"/></svg>SQLite</li><li style="--c:#ff4d3d"><svg class="i" aria-hidden="true"><use href="img/icons.svg#redis"/></svg>Redis</li></ul></div>
+      <div class="group rise"><h3>DevOps and testing</h3><ul><li style="--c:#2496ed"><svg class="i" aria-hidden="true"><use href="img/icons.svg#docker"/></svg>Docker</li><li style="--c:#4b7bf0"><svg class="i" aria-hidden="true"><use href="img/icons.svg#kubernetes"/></svg>Kubernetes</li><li style="--c:#3a92ff"><svg class="i" aria-hidden="true"><use href="img/icons.svg#githubactions"/></svg>GitHub Actions</li><li style="--c:#f05a3a"><svg class="i" aria-hidden="true"><use href="img/icons.svg#git"/></svg>Git</li><li><svg class="i" aria-hidden="true"><use href="img/icons.svg#render"/></svg>Render</li><li style="--c:#18a0dc"><svg class="i" aria-hidden="true"><use href="img/icons.svg#pytest"/></svg>pytest</li><li style="--c:#7da52a"><svg class="i" aria-hidden="true"><use href="img/icons.svg#vitest"/></svg>Vitest</li></ul></div>
     </div>
   </div>
 </section>
