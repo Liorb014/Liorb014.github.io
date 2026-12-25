@@ -18,7 +18,7 @@ const CASES = [
     ['prometheus', 'InstanceDown: no answer from backend-1 for 30s'],
     ['monitor-agent', 'detect: new alert, incident opened'],
     ['triage-agent', 'classify: critical, the server stopped answering'],
-    ['remediation-agent', 'no known fix for this one, so hands off'],
+    ['remediation-agent', 'no known fix for this one, so it hands off'],
     ['incident', 'escalated to a person'],
   ] },
 ];
