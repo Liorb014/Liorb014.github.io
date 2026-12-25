@@ -1,0 +1,131 @@
+/* The moving parts: the honeycomb, the name, calling the winner, turning devices, the AutoOps replay, skills and projects. Their scripts are in js/. */
+:root{--hex-line:#1f5eff12;--hex-glow:.17;--lit:#fff}
+[data-theme=dark]{--hex-line:#9db8ff14;--hex-glow:.3;--lit:#131722}
+.end{--hex-line:#ffffff12;--hex-glow:.2}
+
+.hero,.end{isolation:isolate}
+.field{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none;-webkit-mask:linear-gradient(#000 72%,transparent);mask:linear-gradient(#000 72%,transparent)}
+.end{position:relative;overflow:hidden}
+.end .field{-webkit-mask:none;mask:none}
+
+.name-live{display:inline-block;margin:-.1em 0;padding:.1em 0;cursor:default}
+.name-live>span{display:inline-block;white-space:nowrap}
+.name-live span span{display:inline-block;will-change:transform}
+
+/* The live game: who wins? */
+.ask{display:flex;flex-wrap:wrap;gap:0 8px;margin-bottom:10px;font-size:14px;line-height:1.45}
+.ask b{color:var(--text);font-weight:700}
+.seats li{display:block;padding:0;border:0;border-radius:14px;background:none}
+.seat{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:7px 8px;width:100%;min-height:62px;padding:9px 11px 10px;border:1px solid var(--line);border-radius:14px;background:var(--ctl);color:var(--muted);font-size:14px;line-height:1.3;text-align:left;transition:border-color .25s,background-color .25s,box-shadow .25s,transform .25s}
+.seat:hover{border-color:var(--accent);transform:translateY(-2px)}
+.seat:active{transform:none}
+.who{display:flex;grid-column:1/-1;align-items:center;gap:8px;font-weight:600}
+.who i{width:10px;height:10px;flex:none;border-radius:3px;background:var(--p);box-shadow:inset 0 0 0 1px #0003}
+.who b{display:inline-block;margin-left:auto;color:var(--text);font-size:16px;font-weight:800;font-variant-numeric:tabular-nums}
+.chance{height:6px;overflow:hidden;border-radius:9px;background:var(--chip)}
+.chance i{display:block;height:100%;border-radius:inherit;background:var(--p);box-shadow:inset 0 0 0 1px #0002;transform:scaleX(.02);transform-origin:0 50%;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.pc{min-width:4ch;color:var(--faint);font:500 12px/1 var(--mono);text-align:right}
+.plain .seat{min-height:44px}
+.plain :is(.chance,.pc){display:none}
+.seat.turn{border-color:var(--faint);background:var(--chip)}
+.seat.turn .chance{background:var(--ctl)}
+.seat[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent),0 12px 26px -14px var(--accent)}
+.seat[aria-pressed=true] .who{color:var(--text)}
+.seat.won{border-color:transparent;background:var(--ink);color:var(--on-ink);animation:won .7s cubic-bezier(.3,1.6,.4,1)}
+.seat.won :is(.who,.who b,.pc){color:var(--on-ink)}
+@keyframes won{from{transform:scale(.86)}}
+.sims{margin-top:10px;color:var(--faint);font-size:12.500px;line-height:1.5}
+.sims b{color:var(--text);font-variant-numeric:tabular-nums}
+.sims[hidden]{display:none}
+.mini[aria-pressed=true]{border-color:transparent;background:var(--ink);color:var(--on-ink)}
+
+/* The devices turn */
+.band .pic{perspective:1300px}
+.band .duo,.band .trio{transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:none}
+.band .duo .phone{transform:translateZ(74px)}
+.band .trio .phone{transform:translateZ(0)}
+.band .trio .phone:nth-child(2){transform:translateZ(64px)}
+
+/* The dock */
+@media (hover:hover){
+  .drop nav a .i{transform:translateY(calc(var(--near,0)*-7px)) scale(calc(1 + var(--near,0)*.42));transition:transform .16s ease-out}
+  .drop nav a:hover .i{transform:translateY(calc(var(--near,0)*-7px)) scale(calc(1 + var(--near,0)*.42))}
+}
+
+/* AutoOps, acted out */
+#autoops .shot{align-content:center;gap:16px;padding-top:36px;padding-bottom:36px}
+.flow li{transition:opacity .4s}
+.flow .i{transition:transform .5s cubic-bezier(.3,1.6,.4,1),box-shadow .5s,background-color .4s}
+.acting li:not(.on,.done){opacity:.42}
+.acting li.on .i{transform:scale(1.14);box-shadow:0 0 0 7px color-mix(in srgb,var(--c1) 24%,transparent),0 14px 30px -8px var(--c1)}
+.acting li:last-child.done .i{transform:scale(1.14);box-shadow:0 0 0 7px color-mix(in srgb,var(--c1) 24%,transparent),0 14px 30px -8px var(--c1)}
+.acting.bad li:last-child{--c1:#e8902a}
+.drill{width:100%;padding:16px 18px 14px;border-radius:16px;background:#0b0f1c;color:#c4cde3;box-shadow:inset 0 0 0 1px #ffffff1f,0 26px 50px -20px var(--drop)}
+.try{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.try p{margin-right:4px;color:#fff;font-size:15px;font-weight:700}
+.drill .mini{border-color:#ffffff2b;background:#ffffff14;color:#fff}
+.drill .mini:hover{background:#ffffff29}
+.drill .mini[aria-pressed=true]{background:#fff;color:#0a0f1f}
+.log{min-height:118px;margin-top:12px;font:400 12.500px/1.55 var(--mono)}
+.log li{padding:2px 0;overflow-wrap:anywhere}
+.log b{color:#8fb0ff;font-weight:600}
+.log li:last-child:nth-child(5){color:#6ff0b8}
+.bad~.drill .log li:last-child:nth-child(5){color:#ffc36b}
+.drill .small{margin-top:8px;color:#939db5;font-size:12.500px;line-height:1.45}
+
+/* Skills and projects light each other */
+.used{margin-bottom:22px}
+.rail{display:flex;flex-wrap:wrap;gap:10px}
+.rail button{min-height:46px;padding:0 18px;border:1px solid var(--ctl-line);border-radius:99px;background:var(--ctl);color:var(--text);font-size:15px;font-weight:700;white-space:nowrap}
+.rail button::before{content:"";display:inline-block;width:10px;height:10px;margin-right:10px;border-radius:50%;background:var(--a)}
+.hint{min-height:3.2em;margin-top:14px;font-size:16px;line-height:1.6}
+.rail button,.group li{transition:opacity .35s,border-color .35s,background-color .35s,box-shadow .35s,transform .35s cubic-bezier(.3,1.6,.4,1)}
+.group li.ask{padding:0;font-size:15px}
+.group li button{display:flex;align-items:center;gap:10px;min-height:42px;padding:0 15px 0 13px;border:0;border-radius:inherit;background:none;font-weight:inherit}
+@media (hover:hover){.rail button:hover,.group li.ask:hover{border-color:var(--accent);transform:translateY(-2px)}}
+.skills .dim,.rail .dim{opacity:.36}
+.rail .lit,.group li.lit{border-color:var(--on);background:color-mix(in srgb,var(--on) 15%,var(--lit));box-shadow:0 0 0 1px var(--on),0 12px 24px -14px var(--on);transform:translateY(-2px) scale(1.03)}
+
+/* The bottom buttons */
+.end .actions{flex-wrap:wrap}
+.end .btn.wa{border-color:transparent;background:#25d366;color:#05250f}
+.end .btn.wa:hover{background:#4be183}
+.end .btn .i{width:18px;height:18px}
+
+/* Dark mode grows out of its button */
+.turning::view-transition-old(root),.turning::view-transition-new(root){animation:none;mix-blend-mode:normal}
+.turning *,.turning *::before,.turning *::after{transition:none!important}
+
+/* Headings are wiped in */
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    .title h2,.about h2{animation:wipe linear both;animation-timeline:view();animation-range:entry 20% entry 260px}
+    @keyframes wipe{from{clip-path:inset(-10% 100% -20% 0);transform:translateX(-24px)}to{clip-path:inset(-10% -5% -20% 0)}}
+  }
+}
+
+@media (max-width:1040px){
+  #autoops .shot{padding:32px 34px}
+}
+@media (max-width:640px){
+  .seat{min-height:60px}
+  .tell{flex-direction:column;align-items:stretch;gap:10px}
+  .controls{justify-content:space-between}
+  .controls .mini{flex:1}
+  .band .pic{perspective:900px}
+  .band .duo .phone{transform:translateZ(44px)}
+  .band .trio .phone:nth-child(2){transform:translateZ(38px)}
+  #autoops .shot{padding:20px 16px;gap:12px}
+  .drill{padding:14px 14px 12px}
+  .try p{width:100%}
+  .try .mini{flex:1;padding:0 10px}
+  .log{min-height:190px}
+  .used{position:sticky;top:64px;z-index:5;margin:0 calc(var(--edge)*-1) 18px;padding:12px 0 8px;border-bottom:1px solid var(--rim);background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6)}
+  .rail{flex-wrap:nowrap;gap:8px;overflow-x:auto;padding:4px var(--edge) 6px;scrollbar-width:none}
+  .rail::-webkit-scrollbar{display:none}
+  .rail button{flex:none;min-height:44px;padding:0 15px;font-size:14px}
+  .hint{min-height:2.9em;margin-top:6px;padding:0 var(--edge);font-size:14px;line-height:1.45}
+  .group li button{min-height:40px;padding:0 13px 0 11px}
+  .end .actions{flex-direction:column;align-items:center}
+  .end .actions .btn{width:min(100%,300px)}
+}

@@ -42,12 +42,23 @@ const wear = (theme) => {
   mode.setAttribute('aria-pressed', String(theme === 'dark'));
   document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#0b0d14' : '#ffffff';
 };
+// The new colours grow out of the button in a circle, where the browser can do it.
+function spread(change) {
+  if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) { change(); return; }
+  const b = mode.getBoundingClientRect();
+  const [x, y] = [b.left + b.width / 2, b.top + b.height / 2];
+  const far = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  root.classList.add('turning');
+  const turn = document.startViewTransition(change);
+  turn.ready.then(() => root.animate({ clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${far}px at ${x}px ${y}px)`] }, { duration: 650, easing: 'cubic-bezier(.4,0,.2,1)', pseudoElement: '::view-transition-new(root)' })).catch(() => {});
+  turn.finished.finally(() => root.classList.remove('turning'));
+}
 const saved = () => { try { return localStorage.getItem('theme'); } catch { return null; } };
 wear(root.dataset.theme === 'dark' ? 'dark' : 'light');
 mode.hidden = false;
 mode.addEventListener('click', () => {
   const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-  wear(theme);
+  spread(() => wear(theme));
   try { localStorage.setItem('theme', theme); } catch { /* the choice lasts until the page is closed */ }
 });
 system.addEventListener('change', (e) => { if (!saved()) wear(e.matches ? 'dark' : 'light'); });
