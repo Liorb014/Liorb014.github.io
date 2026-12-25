@@ -17,6 +17,7 @@ function mark() {
   let now = -1;
   parts.forEach((p, i) => { if (p.getBoundingClientRect().top < line) now = i; });
   if (scrollY + innerHeight > document.documentElement.scrollHeight - 80) now = parts.length - 1;
+  bar.classList.toggle('moved', scrollY > 12);
   if (now === lit) return;
   lit = now;
   links.forEach((a, i) => (i === now ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));

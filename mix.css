@@ -1,5 +1,7 @@
 /* The full-screen projects and the closing. The bar is in bar.css, the rest of the structure in style.css. */
 
+.hero{overflow:visible}
+
 /* Projects, one screen each */
 .stack{display:grid;gap:22px;padding:0 18px}
 .band{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);align-items:center;gap:clamp(32px,5vw,84px);min-height:min(780px,calc(100vh - 124px));padding:44px clamp(28px,5vw,84px);overflow:hidden;border:1px solid #ffffffb3;border-radius:44px;background:radial-gradient(70% 90% at 0% 0%,color-mix(in srgb,var(--a) 34%,#fff),transparent 78%),linear-gradient(135deg,color-mix(in srgb,var(--a) 17%,#fff),color-mix(in srgb,var(--b) 32%,#fff));box-shadow:0 -10px 40px -30px #0a0f1f59}
