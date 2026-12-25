@@ -1,0 +1,37 @@
+/* The dock: icons at the bottom, like an app. The logo, the dark mode button and the resume stay at the top of the page. */
+.nav{--focus:var(--accent)}
+.row{position:absolute;inset:0 0 auto;z-index:5;display:flex;align-items:center;max-width:1240px;height:92px;margin:0 auto;padding:0 var(--edge)}
+.logo{display:flex;align-items:center;gap:13px;margin-right:auto;color:var(--text);font-size:20px;font-weight:800;letter-spacing:-.045em}
+.logo svg{width:42px;height:42px;overflow:visible}
+.logo .block{transform-origin:28px 13px;transition:transform .5s cubic-bezier(.3,1.6,.4,1)}
+.logo:hover .block{transform:rotate(90deg)}
+.cv{display:flex;align-items:center;min-height:48px;padding:0 22px;border-radius:14px;background:var(--ink);color:var(--on-ink);font-size:15px;font-weight:700}
+.cv:hover{background:var(--ink-hi)}
+.drop{position:fixed;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom));z-index:10;display:flex;justify-content:center;pointer-events:none}
+.drop nav{position:relative;display:flex;gap:4px;padding:8px;border-radius:28px;background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(1.8);backdrop-filter:blur(22px) saturate(1.8);box-shadow:inset 0 0 0 1px var(--gloss),0 0 0 1px var(--rim),0 24px 60px -18px var(--cast);pointer-events:auto}
+.drop nav a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:88px;height:62px;border-radius:21px;color:var(--muted);font-size:12.500px;font-weight:700;line-height:1;transition:color .25s}
+.drop nav a .i{width:22px;height:22px;transition:transform .3s cubic-bezier(.3,1.6,.4,1)}
+.drop nav a:hover{color:var(--accent)}
+.drop nav a:hover .i{transform:translateY(-3px)}
+.drop nav a[aria-current]{color:#fff}
+.glide{position:absolute;left:0;top:8px;bottom:8px;width:var(--w,0);border-radius:21px;background:linear-gradient(135deg,#1f5eff,#6a3df5);box-shadow:0 10px 22px -10px #1f5eff;opacity:0;transform:translateX(var(--x,0));transition:transform .5s cubic-bezier(.3,1.25,.4,1),width .5s,opacity .2s}
+.glide.on{opacity:1}
+.mode{display:flex;align-items:center;justify-content:center;flex:none;width:48px;height:48px;margin-right:10px;padding:0;border:1px solid var(--ctl-line);border-radius:14px;background:var(--ctl);color:var(--text);transition:background-color .2s,color .2s}
+.mode:hover{color:var(--accent)}
+.mode .i{width:19px;height:19px}
+.mode .sun{display:none}
+.mode[hidden]{display:none}
+.hero .wrap{padding-top:clamp(120px,10vw,146px)}
+footer{padding-bottom:124px}
+[id]{scroll-margin-top:20px}
+@media (min-width:1041px) and (min-height:780px){.band{top:24px}}
+@media (max-width:820px){
+  .row{height:78px}
+  .mode{margin-right:8px}
+  .drop{bottom:calc(10px + env(safe-area-inset-bottom));padding:0 10px}
+  .drop nav{gap:0;width:100%;max-width:460px;padding:6px;border-radius:26px}
+  .drop nav a{flex:1;width:auto;height:58px;font-size:11.500px}
+  .glide{top:6px;bottom:6px}
+  .hero .wrap{padding-top:98px}
+  footer{padding-bottom:104px}
+}

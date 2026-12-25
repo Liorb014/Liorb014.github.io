@@ -1,0 +1,31 @@
+/* Dark mode. js in the page's head sets data-theme from the phone's or computer's own setting, or from the button in the bar. */
+[data-theme=dark]{
+  color-scheme:dark;
+  --bg:#0b0d14;--panel:#131722;--line:#252b3b;
+  --text:#f4f6fc;--muted:#b0b8cc;--faint:#8f98ae;
+  --accent:#8fb0ff;--accent-hi:#b1c8ff;--on-accent:#0a0f1f;
+  --live:#43dd9b;--live-ring:#43dd9b2b;--open:#151a26;--open-line:#2a3144;--open-t:#f4f6fc;
+  --ctl:#1a1f2d;--ctl-hi:#242b3d;--ctl-line:#2e364a;--chip:#1e2434;--chip-t:#c2cade;
+  --tag:#8fb0ff;
+  --sea:linear-gradient(180deg,#16395a,#0f2740);
+  --paper:#151a27;--paper-line:#2a3144;--paper-text:#f4f6fc;--paper-muted:#b0b8cc;--paper-accent:#9dbbff;--paper-chip:#222c49;
+  --drop:#000000a6;--shadow:0 1px 2px #0006;--lift:0 50px 100px -40px #000c,0 0 80px -30px #3b6cff47;
+  --ink:#f4f6fc;--on-ink:#0a0f1f;--ink-hi:#cfd9f2;--night:#1a2030;--pane:#181d2b;--glass:#161b29d1;--gloss:#ffffff14;--rim:#ffffff1a;--tint:#8fb0ff26;--tint-t:#a9c3ff;--cast:#000000b3;
+}
+[data-theme=dark] .hero{background:linear-gradient(transparent 62%,#0b0d14),radial-gradient(48% 62% at 88% 12%,#1d3a8a73,transparent 72%),radial-gradient(40% 52% at 58% 100%,#6b225266,transparent 72%),radial-gradient(38% 50% at 4% 0%,#11503f66,transparent 72%),#0b0d14}
+[data-theme=dark] .shot{background:radial-gradient(90% 110% at 0% 0%,color-mix(in srgb,var(--a) 46%,#10131d),transparent 75%),linear-gradient(135deg,color-mix(in srgb,var(--a) 20%,#10131d),color-mix(in srgb,var(--b) 38%,#10131d))}
+[data-theme=dark] .band{border-color:#ffffff14;background:radial-gradient(70% 90% at 0% 0%,color-mix(in srgb,var(--a) 40%,#10131d),transparent 78%),linear-gradient(135deg,color-mix(in srgb,var(--a) 15%,#10131d),color-mix(in srgb,var(--b) 30%,#10131d));box-shadow:0 -14px 44px -20px #000000b3}
+[data-theme=dark] :is(.when .year,.band .note,.band .what,.facts summary,.facts dd){color:#d3d9e8}
+[data-theme=dark] .when .live{color:#6ff0b8}
+[data-theme=dark] .band .tags li{background:#ffffff1c;color:#eef1f9}
+[data-theme=dark] .band .btn:not(.gold){background:#ffffff1f;color:#fff}
+[data-theme=dark] .band .btn:not(.gold):hover{background:#ffffff33}
+[data-theme=dark] .facts{border-color:#ffffff24}
+[data-theme=dark] :is(.screen,.phone){box-shadow:inset 0 0 0 1px #5a6072,inset 0 0 0 2px #0b0c11,0 26px 44px -14px var(--drop)}
+[data-theme=dark] .screen{box-shadow:inset 0 0 0 1px #5a6072,inset 0 0 0 2px #0b0c11}
+[data-theme=dark] .group .i{filter:brightness(1.12)}
+[data-theme=dark] .end{box-shadow:inset 0 0 0 1px #ffffff1f}
+[data-theme=dark] .end .btn{border-color:transparent;background:#fff;color:#0a0f1f}
+[data-theme=dark] .mode .sun{display:block}
+[data-theme=dark] .mode .moon{display:none}
+@media (max-width:640px){[data-theme=dark] .hero{background:linear-gradient(transparent 80%,#0b0d14),radial-gradient(460px 420px at 100% 4%,#1d3a8a73,transparent 72%),radial-gradient(420px 420px at 0% 60%,#6b225266,transparent 72%),radial-gradient(420px 380px at 100% 100%,#11503f66,transparent 72%),#0b0d14}}

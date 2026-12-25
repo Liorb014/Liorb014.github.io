@@ -12,22 +12,21 @@
   --sea:linear-gradient(180deg,#d8eeff,#b5dcfb);
   --paper:#ffffff;--paper-line:#e4e8f2;--paper-text:#0a0f1f;--paper-muted:#4a5267;--paper-accent:#1550e0;--paper-chip:#eaf0ff;
   --drop:#1a234366;--shadow:0 1px 2px #0a0f1f0a,0 22px 48px -30px #1a2a6b40;--lift:0 50px 100px -40px #1a2a6b66,0 2px 6px #0a0f1f0d;
+  --ink:#0a0f1f;--on-ink:#fff;--ink-hi:#26304f;--night:#0a0f1f;--pane:#fff;--glass:#ffffffc9;--gloss:#ffffffd9;--rim:#0a0f1f12;--tint:#e4ecff;--tint-t:#1550e0;--cast:#1a2a6b66;
   --r:24px;--rs:20px;--rb:14px;--hw:800;
   --edge:clamp(20px,5vw,48px);
   --sans:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,Consolas,monospace;
 }
-html{background:#fff}
+html{background:var(--bg)}
 .hero{background:linear-gradient(transparent 62%,#fff),radial-gradient(48% 62% at 88% 12%,#cfe0ff,transparent 72%),radial-gradient(40% 52% at 58% 100%,#ffe1ec,transparent 72%),radial-gradient(38% 50% at 4% 0%,#e3f8ee,transparent 72%),#fff}
 h1{letter-spacing:-.055em}
 .tagline{font-weight:700}
 .btn,.mini{font-weight:600}
-.btn.gold.big{background:#0a0f1f}.btn.gold.big:hover{background:#26304f}
-.brand path{fill:#0a0f1f;stroke:#0a0f1f}.brand text{fill:#fff}
-.bar nav a{font-weight:500}
+.btn.gold.big{background:var(--ink);color:var(--on-ink)}.btn.gold.big:hover{background:var(--ink-hi)}
 .part:nth-of-type(even){background:none}
 .group .i{filter:saturate(1.1) brightness(.86)}
 .deck{background:linear-gradient(#f3f5f9,#c6ccd9 45%,#8e96a8)}
 .contact{border:0;background:radial-gradient(40% 80% at 20% 100%,#cfe0ff,transparent 72%),radial-gradient(40% 80% at 80% 100%,#ffe1ec,transparent 72%)}
-footer{background:#fff}
+footer{background:var(--bg)}
 .shot{background:radial-gradient(90% 110% at 0% 0%,color-mix(in srgb,var(--a) 46%,#fff),transparent 75%),linear-gradient(135deg,color-mix(in srgb,var(--a) 24%,#fff),color-mix(in srgb,var(--b) 48%,#fff))}
 @media (max-width:640px){.hero{background:linear-gradient(transparent 80%,#fff),radial-gradient(460px 420px at 100% 4%,#cfe0ff,transparent 72%),radial-gradient(420px 420px at 0% 60%,#ffe1ec,transparent 72%),radial-gradient(420px 380px at 100% 100%,#e3f8ee,transparent 72%),#fff}}

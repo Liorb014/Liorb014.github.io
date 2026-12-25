@@ -1,32 +1,4 @@
-/* The floating bar, the full-screen projects and the closing. The rest of the structure is in style.css. */
-
-/* Bar: a dark island that floats over the page. On a phone it opens into a menu. */
-.nav{position:fixed;left:0;right:0;top:16px;z-index:10;display:flex;justify-content:center;padding:0 16px;pointer-events:none}
-.isle{--focus:#8fb0ff;position:relative;display:flex;align-items:center;gap:14px;padding:8px 8px 8px 20px;border-radius:36px;background:linear-gradient(180deg,#1b2240f0,#0a0f1ff5);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);box-shadow:inset 0 0 0 1px #ffffff24,inset 0 1px 0 #ffffff2e,0 20px 44px -18px #0a0f1fa6;color:#fff;pointer-events:auto}
-.isle .brand{margin-right:14px;color:#fff;font-weight:700;letter-spacing:-.01em}
-.isle .brand svg{width:30px;height:34px;transition:transform .5s cubic-bezier(.3,1.4,.4,1)}
-.isle .brand:hover svg{transform:rotate(60deg)}
-.isle .brand path{fill:#fff;stroke:#fff}
-.isle .brand text{fill:#0a0f1f;font-weight:700}
-.drop>div{display:flex;align-items:center;gap:14px}
-.isle nav{position:relative;display:flex;gap:2px;padding:4px;border-radius:99px;background:#ffffff14}
-.isle nav a{position:relative;display:flex;align-items:center;min-height:44px;padding:0 19px;border-radius:99px;color:#c6cee4;font-size:15px;font-weight:600;transition:color .25s,background-color .25s}
-.isle nav a .i{display:none}
-.isle nav a:hover{background:#ffffff14;color:#fff}
-.isle nav a[aria-current]{background:none;color:#0a0f1f}
-.glide{position:absolute;left:0;top:4px;bottom:4px;width:var(--w,0);border-radius:99px;background:#fff;opacity:0;transform:translateX(var(--x,0));transition:transform .5s cubic-bezier(.3,1.25,.4,1),width .5s cubic-bezier(.3,1.25,.4,1),opacity .25s}
-.glide.on{opacity:1}
-.me{display:flex}
-.me a{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:#c6cee4;transition:color .2s,background-color .2s}
-.me a:hover{background:#ffffff1c;color:#fff}
-.me .i{width:20px;height:20px}
-.only-small{display:none!important}
-.cv{display:flex;align-items:center;min-height:52px;padding:0 24px;border-radius:99px;background:linear-gradient(120deg,#1f5eff,#6a3df5);color:#fff;font-size:15px;font-weight:700;transition:filter .2s,transform .2s}
-.cv:hover{filter:brightness(1.12)}
-.cv:active{transform:scale(.97)}
-.burger{display:none}
-.isle :focus-visible{border-radius:99px}
-.hero .wrap{padding-top:clamp(124px,11vw,158px)}
+/* The full-screen projects and the closing. The bar is in bar.css, the rest of the structure in style.css. */
 
 /* Projects, one screen each */
 .stack{display:grid;gap:22px;padding:0 18px}
@@ -42,8 +14,8 @@
 .band .what{margin-top:16px;color:#28304a;font-size:clamp(17px,1.350vw,20px)}
 .band .tags li{background:#ffffffb8;color:#28304a}
 .band .links{margin-top:0;padding-top:24px}
-.band .btn.gold{background:#0a0f1f}
-.band .btn.gold:hover{background:#26304f}
+.band .btn.gold{background:var(--ink);color:var(--on-ink)}
+.band .btn.gold:hover{background:var(--ink-hi)}
 .band .btn:not(.gold){background:#ffffffcc;border-color:transparent}
 .band .note{color:#3a4259}
 .facts{margin-top:26px;border-color:#0a0f1f24}
@@ -70,38 +42,6 @@ footer{border:0}
   .six{grid-column:span 12}
 }
 
-/* The bar on a phone */
-@media (max-width:820px){
-  .nav{top:10px;padding:0 10px}
-  .nav::before{content:"";position:fixed;inset:0;background:#0a0f1f73;opacity:0;transition:opacity .3s}
-  .nav:has(.unfold)::before{opacity:1;pointer-events:auto}
-  .isle{display:grid;grid-template-columns:1fr auto auto;grid-template-rows:auto 0fr;gap:0 8px;width:100%;max-width:520px;padding:8px 8px 8px 16px;border-radius:32px;transition:grid-template-rows .45s cubic-bezier(.2,.9,.2,1)}
-  .isle.unfold{grid-template-rows:auto 1fr;background:linear-gradient(180deg,#1b2240,#0a0f1f)}
-  .isle .brand{margin:0}
-  .isle .brand span{display:inline}
-  .cv{min-height:46px;padding:0 20px}
-  .burger{position:relative;display:block;order:1;width:46px;height:46px;padding:0;border:0;border-radius:50%;background:#ffffff1f}
-  .burger i{position:absolute;left:14px;top:22px;width:18px;height:2px;border-radius:2px;background:#fff;transition:transform .35s cubic-bezier(.3,1.2,.4,1)}
-  .burger i:first-child{transform:translateY(-3.500px)}
-  .burger i:last-child{transform:translateY(3.500px)}
-  .unfold .burger i:first-child{transform:rotate(45deg)}
-  .unfold .burger i:last-child{transform:rotate(-45deg)}
-  .drop{grid-column:1/-1;order:2;align-self:stretch;min-height:0;overflow:hidden;visibility:hidden;transition:visibility .45s}
-  .unfold .drop{visibility:visible}
-  .drop>div{display:block;padding:14px 8px 10px 0}
-  .isle nav{display:block;padding:0;border-radius:0;background:none}
-  .glide{display:none}
-  .isle nav a,.isle nav a[aria-current]{justify-content:space-between;min-height:62px;padding:0 4px;border-radius:0;border-top:1px solid #ffffff1f;color:#fff;font-size:26px;font-weight:700;letter-spacing:-.03em}
-  .isle nav a:hover{background:none}
-  .isle nav a[aria-current]{color:#8fb0ff}
-  .isle nav a .i{display:block;width:18px;height:18px;opacity:.6}
-  .me{gap:8px;padding-top:14px;border-top:1px solid #ffffff1f}
-  .me a{width:50px;height:50px;background:#ffffff14}
-  .only-small{display:grid!important}
-  .hero .wrap{padding-top:104px}
-  [id]{scroll-margin-top:84px}
-}
-@media (max-width:820px) and (scripting:none){.isle{grid-template-rows:auto auto}.drop{visibility:visible}.nav{position:absolute}.burger{display:none}.hero .wrap{padding-top:440px}}
 @media (max-width:640px){
   .stack{gap:12px;padding:0 10px}
   .band{gap:26px;padding:26px 20px 14px;border-radius:30px}
@@ -112,10 +52,7 @@ footer{border:0}
   .end{margin:72px 10px 10px;border-radius:30px}
   .end .btn{padding:0 18px}
 }
-@media (max-width:349px){.isle .brand span{display:none}}
 @media (prefers-reduced-motion:no-preference){
-  .isle{animation:settle .7s .1s cubic-bezier(.2,.8,.2,1) both}
-  @keyframes settle{from{opacity:0;transform:translateY(-26px)}}
   @supports (animation-timeline:view()){
     .band .pic{animation:grow linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
     @keyframes grow{from{opacity:.2;transform:translateY(60px) scale(.9)}}

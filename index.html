@@ -14,36 +14,34 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="color-scheme" content="only light">
+<meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<script>{let t;try{t=localStorage.getItem('theme')}catch{}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}</script>
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
 <link rel="preload" href="fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v=5">
-<link rel="stylesheet" href="look.css?v=5">
+<link rel="stylesheet" href="look.css?v=6">
 <link rel="stylesheet" href="island.css">
-<link rel="stylesheet" href="mix.css?v=3">
+<link rel="stylesheet" href="mix.css?v=4">
+<link rel="stylesheet" href="bar.css?v=1">
+<link rel="stylesheet" href="dark.css?v=1">
 </head>
 <body>
 <a class="skip" href="#projects">Skip to the projects</a>
 
-<header class="nav">
-  <div class="isle" id="isle">
-    <a class="brand" href="#top" aria-label="Lior Biran, back to the top"><svg viewBox="0 0 40 44" aria-hidden="true"><path d="M20 2 37.300 12v20L20 42 2.700 32V12z"/><text x="20" y="22">LB</text></svg><span>Lior Biran</span></a>
-    <button class="burger" type="button" id="burger" aria-expanded="false" aria-controls="drop" aria-label="Menu"><i></i><i></i></button>
-    <div class="drop" id="drop"><div>
-      <nav aria-label="Page"><i class="glide" aria-hidden="true"></i>
-        <a href="#projects">Projects<svg class="i" aria-hidden="true"><use href="img/icons.svg#arrow-up-right"/></svg></a>
-        <a href="#skills">Skills<svg class="i" aria-hidden="true"><use href="img/icons.svg#arrow-up-right"/></svg></a>
-        <a href="#about">About<svg class="i" aria-hidden="true"><use href="img/icons.svg#arrow-up-right"/></svg></a>
-        <a href="#contact">Contact<svg class="i" aria-hidden="true"><use href="img/icons.svg#arrow-up-right"/></svg></a>
-      </nav>
-      <p class="me">
-        <a href="https://github.com/Liorb014" aria-label="GitHub"><svg class="i" aria-hidden="true"><use href="img/icons.svg#github"/></svg></a>
-        <a href="https://www.linkedin.com/in/lior-biran-090983190" aria-label="LinkedIn"><svg class="i" aria-hidden="true"><use href="img/icons.svg#linkedin"/></svg></a>
-        <a class="only-small" href="mailto:Liorb014@gmail.com" aria-label="Email"><svg class="i" aria-hidden="true"><use href="img/icons.svg#envelope"/></svg></a>
-      </p>
-    </div></div>
+<header class="nav" id="bar">
+  <div class="row">
+    <a class="logo" href="#top" aria-label="Lior Biran, back to the top"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 6V32H34" fill="none" stroke="currentColor" stroke-width="8.500" stroke-linecap="round" stroke-linejoin="round"/><rect class="block" x="20" y="5" width="16" height="16" rx="4.500" fill="#1f5eff"/></svg><span>Lior Biran</span></a>
+    <button class="mode" type="button" id="mode" aria-label="Dark mode" aria-pressed="false" hidden><svg class="i moon" aria-hidden="true"><use href="img/icons.svg?v=2#moon-stars-fill"/></svg><svg class="i sun" aria-hidden="true"><use href="img/icons.svg?v=2#sun-fill"/></svg></button>
     <a class="cv" href="Lior-Biran-Resume.pdf">Resume</a>
+  </div>
+  <div class="drop">
+    <nav aria-label="Page"><i class="glide" aria-hidden="true"></i>
+      <a href="#projects"><svg class="i" aria-hidden="true"><use href="img/icons.svg?v=2#grid-1x2"/></svg>Projects</a>
+      <a href="#skills"><svg class="i" aria-hidden="true"><use href="img/icons.svg?v=2#code-slash"/></svg>Skills</a>
+      <a href="#about"><svg class="i" aria-hidden="true"><use href="img/icons.svg?v=2#person"/></svg>About</a>
+      <a href="#contact"><svg class="i" aria-hidden="true"><use href="img/icons.svg?v=2#envelope"/></svg>Contact</a>
+    </nav>
   </div>
 </header>
 
@@ -58,11 +56,11 @@
       <p class="lead">Full-stack developer working on real-time servers, REST APIs, databases and React interfaces. The four multiplayer games below are mine, from the rules engine and AI bots to the deployment.</p>
       <p class="actions">
         <a class="btn gold big" href="#projects">See my projects</a>
-        <a class="btn outline big" href="Lior-Biran-Resume.pdf"><svg class="i" aria-hidden="true"><use href="img/icons.svg#file-earmark-text"/></svg>Resume</a>
+        <a class="btn outline big" href="Lior-Biran-Resume.pdf"><svg class="i" aria-hidden="true"><use href="img/icons.svg?v=2#file-earmark-text"/></svg>Resume</a>
         <span class="social">
-          <a href="https://github.com/Liorb014" aria-label="GitHub"><svg class="i" aria-hidden="true"><use href="img/icons.svg#github"/></svg></a>
-          <a href="https://www.linkedin.com/in/lior-biran-090983190" aria-label="LinkedIn"><svg class="i" aria-hidden="true"><use href="img/icons.svg#linkedin"/></svg></a>
-          <a href="mailto:Liorb014@gmail.com" aria-label="Email"><svg class="i" aria-hidden="true"><use href="img/icons.svg#envelope"/></svg></a>
+          <a href="https://github.com/Liorb014" aria-label="GitHub"><svg class="i" aria-hidden="true"><use href="img/icons.svg?v=2#github"/></svg></a>
+          <a href="https://www.linkedin.com/in/lior-biran-090983190" aria-label="LinkedIn"><svg class="i" aria-hidden="true"><use href="img/icons.svg?v=2#linkedin"/></svg></a>
+          <a href="mailto:Liorb014@gmail.com" aria-label="Email"><svg class="i" aria-hidden="true"><use href="img/icons.svg?v=2#envelope"/></svg></a>
         </span>
       </p>
     </div>
@@ -100,8 +98,8 @@
       <h3 id="h-colonist-rush">Colonist Rush</h3>
       <p class="what">A real-time strategy and trading game for 2 to 6 players, online or against AI bots. The island at the top of this page runs on its engine.</p>
       <ul class="tags" aria-label="Built with"><li>TypeScript</li><li>Node.js</li><li>WebSockets</li><li>three.js</li><li>Vite</li><li>Vitest</li><li>GitHub Actions</li></ul>
-      <p class="links"><a class="btn gold" href="https://colonist-rush.onrender.com">Play<span class="vh"> Colonist Rush</span><svg class="i" aria-hidden="true"><use href="img/icons.svg#arrow-up-right"/></svg></a><a class="btn" href="https://github.com/Liorb014/Colonist-Rush"><svg class="i" aria-hidden="true"><use href="img/icons.svg#github"/></svg>Code<span class="vh"> of Colonist Rush</span></a></p>
-      <details class="facts" open><summary>How it works<span class="vh">: Colonist Rush</span><svg class="i" aria-hidden="true"><use href="img/icons.svg#plus-lg"/></svg></summary><dl><div><dt>The rules run anywhere</dt><dd>The engine knows nothing about the page or the network, and its randomness comes from a seed, so any game can be replayed move by move.</dd></div><div><dt>Nobody loses a seat</dt><dd>Players reconnect by themselves. After 20 seconds a bot plays for them until they are back.</dd></div><div><dt>Updates don't end games</dt><dd>Before the old server stops, it hands every open room to the new one.</dd></div><div><dt>Bots test every map</dt><dd>242 tests, including full games of bots against bots, have to pass before anything goes live.</dd></div></dl></details>
+      <p class="links"><a class="btn gold" href="https://colonist-rush.onrender.com">Play<span class="vh"> Colonist Rush</span><svg class="i" aria-hidden="true"><use href="img/icons.svg?v=2#arrow-up-right"/></svg></a><a class="btn" href="https://github.com/Liorb014/Colonist-Rush"><svg class="i" aria-hidden="true"><use href="img/icons.svg?v=2#github"/></svg>Code<span class="vh"> of Colonist Rush</span></a></p>
+      <details class="facts" open><summary>How it works<span class="vh">: Colonist Rush</span><svg class="i" aria-hidden="true"><use href="img/icons.svg?v=2#plus-lg"/></svg></summary><dl><div><dt>The rules run anywhere</dt><dd>The engine knows nothing about the page or the network, and its randomness comes from a seed, so any game can be replayed move by move.</dd></div><div><dt>Nobody loses a seat</dt><dd>Players reconnect by themselves. After 20 seconds a bot plays for them until they are back.</dd></div><div><dt>Updates don't end games</dt><dd>Before the old server stops, it hands every open room to the new one.</dd></div><div><dt>Bots test every map</dt><dd>242 tests, including full games of bots against bots, have to pass before anything goes live.</dd></div></dl></details>
     </div>
   </section>
   <section class="band flip" id="oiltofly" aria-labelledby="h-oiltofly">
@@ -111,8 +109,8 @@
       <h3 id="h-oiltofly">OilToFly</h3>
       <p class="what">An online board game for 2 to 5 players: claim oil and flight routes and connect cities on six maps.</p>
       <ul class="tags" aria-label="Built with"><li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>JavaScript</li><li>Docker</li><li>Kubernetes</li></ul>
-      <p class="links"><a class="btn gold" href="https://oiltofly-qgyt.onrender.com">Play<span class="vh"> OilToFly</span><svg class="i" aria-hidden="true"><use href="img/icons.svg#arrow-up-right"/></svg></a><a class="btn" href="https://github.com/Liorb014/OilToFly"><svg class="i" aria-hidden="true"><use href="img/icons.svg#github"/></svg>Code<span class="vh"> of OilToFly</span></a></p>
-      <details class="facts" open><summary>How it works<span class="vh">: OilToFly</span><svg class="i" aria-hidden="true"><use href="img/icons.svg#plus-lg"/></svg></summary><dl><div><dt>The server decides</dt><dd>It checks every move and never sends one player's hidden cards, tickets or score to another.</dd></div><div><dt>Games survive a restart</dt><dd>The full game and its move history are saved, in SQLite on a laptop and PostgreSQL in production.</dd></div><div><dt>Bots at three levels</dt><dd>They fill empty seats, and take over for a player who leaves until that player returns.</dd></div><div><dt>Built to be run</dt><dd>Docker Compose with HTTPS and daily backups, Kubernetes manifests, rate limits, and a load test with hundreds of simulated players.</dd></div></dl></details>
+      <p class="links"><a class="btn gold" href="https://oiltofly-qgyt.onrender.com">Play<span class="vh"> OilToFly</span><svg class="i" aria-hidden="true"><use href="img/icons.svg?v=2#arrow-up-right"/></svg></a><a class="btn" href="https://github.com/Liorb014/OilToFly"><svg class="i" aria-hidden="true"><use href="img/icons.svg?v=2#github"/></svg>Code<span class="vh"> of OilToFly</span></a></p>
+      <details class="facts" open><summary>How it works<span class="vh">: OilToFly</span><svg class="i" aria-hidden="true"><use href="img/icons.svg?v=2#plus-lg"/></svg></summary><dl><div><dt>The server decides</dt><dd>It checks every move and never sends one player's hidden cards, tickets or score to another.</dd></div><div><dt>Games survive a restart</dt><dd>The full game and its move history are saved, in SQLite on a laptop and PostgreSQL in production.</dd></div><div><dt>Bots at three levels</dt><dd>They fill empty seats, and take over for a player who leaves until that player returns.</dd></div><div><dt>Built to be run</dt><dd>Docker Compose with HTTPS and daily backups, Kubernetes manifests, rate limits, and a load test with hundreds of simulated players.</dd></div></dl></details>
     </div>
   </section>
   <section class="band" id="casino-81" aria-labelledby="h-casino-81">
@@ -122,8 +120,8 @@
       <h3 id="h-casino-81">Casino 81</h3>
       <p class="what">A 3D casino you walk around in with friends, in the browser and on Android. Play chips only, never money.</p>
       <ul class="tags" aria-label="Built with"><li>TypeScript</li><li>three.js</li><li>Node.js</li><li>WebSockets</li><li>PostgreSQL</li></ul>
-      <p class="links"><a class="btn gold" href="https://casino-81.onrender.com">Visit<span class="vh"> Casino 81</span><svg class="i" aria-hidden="true"><use href="img/icons.svg#arrow-up-right"/></svg></a><span class="note">Private code</span></p>
-      <details class="facts" open><summary>How it works<span class="vh">: Casino 81</span><svg class="i" aria-hidden="true"><use href="img/icons.svg#plus-lg"/></svg></summary><dl><div><dt>Six games, one floor</dt><dd>Blackjack, poker, roulette, wheel of fortune, slots and a crash game. A new table opens when one fills up.</dd></div><div><dt>No peeking</dt><dd>The server never sends a hidden card to anyone who shouldn't see it.</dd></div><div><dt>A place to meet</dt><dd>Friends, groups, chat and voice calls, with characters each player designs.</dd></div></dl></details>
+      <p class="links"><a class="btn gold" href="https://casino-81.onrender.com">Visit<span class="vh"> Casino 81</span><svg class="i" aria-hidden="true"><use href="img/icons.svg?v=2#arrow-up-right"/></svg></a><span class="note">Private code</span></p>
+      <details class="facts" open><summary>How it works<span class="vh">: Casino 81</span><svg class="i" aria-hidden="true"><use href="img/icons.svg?v=2#plus-lg"/></svg></summary><dl><div><dt>Six games, one floor</dt><dd>Blackjack, poker, roulette, wheel of fortune, slots and a crash game. A new table opens when one fills up.</dd></div><div><dt>No peeking</dt><dd>The server never sends a hidden card to anyone who shouldn't see it.</dd></div><div><dt>A place to meet</dt><dd>Friends, groups, chat and voice calls, with characters each player designs.</dd></div></dl></details>
     </div>
   </section>
   <section class="band flip" id="secret-fingler" aria-labelledby="h-secret-fingler">
@@ -133,8 +131,8 @@
       <h3 id="h-secret-fingler">Secret Fingler</h3>
       <p class="what">A party game of secret roles for 5 to 12 players, with built-in voice chat for the arguing.</p>
       <ul class="tags" aria-label="Built with"><li>JavaScript</li><li>Node.js</li><li>WebSockets</li><li>WebRTC</li><li>Redis</li></ul>
-      <p class="links"><a class="btn gold" href="https://secret-fingler.onrender.com">Play<span class="vh"> Secret Fingler</span><svg class="i" aria-hidden="true"><use href="img/icons.svg#arrow-up-right"/></svg></a><a class="btn" href="https://github.com/Liorb014/secret-fingler"><svg class="i" aria-hidden="true"><use href="img/icons.svg#github"/></svg>Code<span class="vh"> of Secret Fingler</span></a></p>
-      <details class="facts" open><summary>How it works<span class="vh">: Secret Fingler</span><svg class="i" aria-hidden="true"><use href="img/icons.svg#plus-lg"/></svg></summary><dl><div><dt>Group voice, browser to browser</dt><dd>Players talk to each other directly over WebRTC. The server only introduces them.</dd></div><div><dt>Rooms outlive the server</dt><dd>Games are saved in Redis, and players come back to their seat after an update.</dd></div><div><dt>3,000 games per test run</dt><dd>Every run plays thousands of simulated games against the rules.</dd></div></dl></details>
+      <p class="links"><a class="btn gold" href="https://secret-fingler.onrender.com">Play<span class="vh"> Secret Fingler</span><svg class="i" aria-hidden="true"><use href="img/icons.svg?v=2#arrow-up-right"/></svg></a><a class="btn" href="https://github.com/Liorb014/secret-fingler"><svg class="i" aria-hidden="true"><use href="img/icons.svg?v=2#github"/></svg>Code<span class="vh"> of Secret Fingler</span></a></p>
+      <details class="facts" open><summary>How it works<span class="vh">: Secret Fingler</span><svg class="i" aria-hidden="true"><use href="img/icons.svg?v=2#plus-lg"/></svg></summary><dl><div><dt>Group voice, browser to browser</dt><dd>Players talk to each other directly over WebRTC. The server only introduces them.</dd></div><div><dt>Rooms outlive the server</dt><dd>Games are saved in Redis, and players come back to their seat after an update.</dd></div><div><dt>3,000 games per test run</dt><dd>Every run plays thousands of simulated games against the rules.</dd></div></dl></details>
     </div>
   </section>
   </div>
@@ -146,18 +144,18 @@
     <div class="grid">
     <article class="card full rise" id="autoops" data-file="autoops.py" aria-labelledby="h-autoops">
       <div class="shot"><ol class="flow paper">
-          <li><svg class="i" aria-hidden="true"><use href="img/icons.svg#prometheus"/></svg><b>Alert</b><span>Server down, high load or errors</span></li>
-          <li><svg class="i" aria-hidden="true"><use href="img/icons.svg#eye"/></svg><b>Monitor</b><span>Opens an incident</span></li>
-          <li><svg class="i" aria-hidden="true"><use href="img/icons.svg#stars"/></svg><b>Triage</b><span>Asks a language model for the cause</span></li>
-          <li><svg class="i" aria-hidden="true"><use href="img/icons.svg#wrench-adjustable"/></svg><b>Remediate</b><span>Restarts the pod if the fix is known</span></li>
-          <li><svg class="i" aria-hidden="true"><use href="img/icons.svg#check2-circle"/></svg><b>Fixed</b><span>Or handed to a person</span></li>
+          <li><svg class="i" aria-hidden="true"><use href="img/icons.svg?v=2#prometheus"/></svg><b>Alert</b><span>Server down, high load or errors</span></li>
+          <li><svg class="i" aria-hidden="true"><use href="img/icons.svg?v=2#eye"/></svg><b>Monitor</b><span>Opens an incident</span></li>
+          <li><svg class="i" aria-hidden="true"><use href="img/icons.svg?v=2#stars"/></svg><b>Triage</b><span>Asks a language model for the cause</span></li>
+          <li><svg class="i" aria-hidden="true"><use href="img/icons.svg?v=2#wrench-adjustable"/></svg><b>Remediate</b><span>Restarts the pod if the fix is known</span></li>
+          <li><svg class="i" aria-hidden="true"><use href="img/icons.svg?v=2#check2-circle"/></svg><b>Fixed</b><span>Or handed to a person</span></li>
         </ol></div>
       <div class="body">
         <div class="name"><h3 id="h-autoops">AutoOps</h3><span class="year">2026</span></div>
         <p class="what">Three small agents that take a server alert from the first alarm to a fix, or to a person when the fix isn't known.</p>
         <ul class="tags" aria-label="Built with"><li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>Prometheus</li><li>n8n</li><li>Docker</li><li>Kubernetes</li></ul>
-        <p class="links"><a class="btn" href="https://github.com/Liorb014/autoops"><svg class="i" aria-hidden="true"><use href="img/icons.svg#github"/></svg>Code<span class="vh"> of AutoOps</span></a></p>
-        <details><summary>How it works<span class="vh">: AutoOps</span><svg class="i" aria-hidden="true"><use href="img/icons.svg#plus-lg"/></svg></summary><dl><div><dt>Monitor agent</dt><dd>Opens an incident, or recognises one that is already open.</dd></div><div><dt>Triage agent</dt><dd>Asks a language model how serious it is and what caused it.</dd></div><div><dt>Remediation agent</dt><dd>Restarts the pod when it knows the pattern, with permission for little else.</dd></div><div><dt>Everything on record</dt><dd>Every step is written to a log a person can read.</dd></div></dl></details>
+        <p class="links"><a class="btn" href="https://github.com/Liorb014/autoops"><svg class="i" aria-hidden="true"><use href="img/icons.svg?v=2#github"/></svg>Code<span class="vh"> of AutoOps</span></a></p>
+        <details><summary>How it works<span class="vh">: AutoOps</span><svg class="i" aria-hidden="true"><use href="img/icons.svg?v=2#plus-lg"/></svg></summary><dl><div><dt>Monitor agent</dt><dd>Opens an incident, or recognises one that is already open.</dd></div><div><dt>Triage agent</dt><dd>Asks a language model how serious it is and what caused it.</dd></div><div><dt>Remediation agent</dt><dd>Restarts the pod when it knows the pattern, with permission for little else.</dd></div><div><dt>Everything on record</dt><dd>Every step is written to a log a person can read.</dd></div></dl></details>
       </div>
     </article>
     <article class="card six rise" id="quickmath" data-file="QuickMath.java" aria-labelledby="h-quickmath">
@@ -172,8 +170,8 @@
         <div class="name"><h3 id="h-quickmath">QuickMath</h3><span class="year">2025</span></div>
         <p class="what">A math practice site that adapts to each student, built by a team of four. I wrote the step-by-step explanations and question algorithms, and the sign-up, profile and notebook pages.</p>
         <ul class="tags" aria-label="Built with"><li>Java</li><li>Spring Boot</li><li>JWT</li><li>Hibernate</li><li>MySQL</li><li>React</li></ul>
-        <p class="links"><a class="btn" href="https://github.com/Mish2000/quickmath"><svg class="i" aria-hidden="true"><use href="img/icons.svg#github"/></svg>Code<span class="vh"> of QuickMath</span></a></p>
-        <details><summary>How it works<span class="vh">: QuickMath</span><svg class="i" aria-hidden="true"><use href="img/icons.svg#plus-lg"/></svg></summary><dl><div><dt>Five levels</dt><dd>Basic, easy, medium, advanced, expert. The level moves with recent answers in each topic.</dd></div><div><dt>A tutor that stays local</dt><dd>Explanations stream in from a language model running on the same machine.</dd></div><div><dt>Also in it</dt><dd>Live progress pages for students and admins, Vite, Material UI and Ollama.</dd></div></dl></details>
+        <p class="links"><a class="btn" href="https://github.com/Mish2000/quickmath"><svg class="i" aria-hidden="true"><use href="img/icons.svg?v=2#github"/></svg>Code<span class="vh"> of QuickMath</span></a></p>
+        <details><summary>How it works<span class="vh">: QuickMath</span><svg class="i" aria-hidden="true"><use href="img/icons.svg?v=2#plus-lg"/></svg></summary><dl><div><dt>Five levels</dt><dd>Basic, easy, medium, advanced, expert. The level moves with recent answers in each topic.</dd></div><div><dt>A tutor that stays local</dt><dd>Explanations stream in from a language model running on the same machine.</dd></div><div><dt>Also in it</dt><dd>Live progress pages for students and admins, Vite, Material UI and Ollama.</dd></div></dl></details>
       </div>
     </article>
     <article class="card six rise" id="social-network" data-file="SocialNetwork.java" aria-labelledby="h-social-network">
@@ -187,8 +185,8 @@
         <div class="name"><h3 id="h-social-network">Social network</h3><span class="year">2024</span></div>
         <p class="what">Sign up, follow people, post and read a feed of what they wrote. A college project: a Spring Boot API with a React client.</p>
         <ul class="tags" aria-label="Built with"><li>Java</li><li>Spring Boot</li><li>Hibernate</li><li>MySQL</li><li>React</li></ul>
-        <p class="links"><a class="btn" href="https://github.com/Liorb014/notFacebookServer"><svg class="i" aria-hidden="true"><use href="img/icons.svg#github"/></svg>Server<span class="vh"> of Social network</span></a><a class="btn" href="https://github.com/Liorb014/notfacebookclient"><svg class="i" aria-hidden="true"><use href="img/icons.svg#github"/></svg>Client<span class="vh"> of Social network</span></a></p>
-        <details><summary>How it works<span class="vh">: Social network</span><svg class="i" aria-hidden="true"><use href="img/icons.svg#plus-lg"/></svg></summary><dl><div><dt>Server</dt><dd>A REST API in Spring Boot, with Hibernate and MySQL behind it.</dd></div><div><dt>Client</dt><dd>A React app with Material UI that calls it through Axios.</dd></div></dl></details>
+        <p class="links"><a class="btn" href="https://github.com/Liorb014/notFacebookServer"><svg class="i" aria-hidden="true"><use href="img/icons.svg?v=2#github"/></svg>Server<span class="vh"> of Social network</span></a><a class="btn" href="https://github.com/Liorb014/notfacebookclient"><svg class="i" aria-hidden="true"><use href="img/icons.svg?v=2#github"/></svg>Client<span class="vh"> of Social network</span></a></p>
+        <details><summary>How it works<span class="vh">: Social network</span><svg class="i" aria-hidden="true"><use href="img/icons.svg?v=2#plus-lg"/></svg></summary><dl><div><dt>Server</dt><dd>A REST API in Spring Boot, with Hibernate and MySQL behind it.</dd></div><div><dt>Client</dt><dd>A React app with Material UI that calls it through Axios.</dd></div></dl></details>
       </div>
     </article>
     </div>
@@ -199,15 +197,15 @@
   <div class="wrap">
     <div class="title"><h2 id="h-more">Smaller projects</h2></div>
     <ul class="more">
-      <li class="rise"><svg class="i mark" aria-hidden="true"><use href="img/icons.svg#android"/></svg><div class="top"><span class="year">2026</span></div><h3>Android apps</h3><p>One shared app shell in Java that turns each of the four games into a phone app.</p><p class="mono">Java, Android</p></li>
-      <li class="rise"><svg class="i mark" aria-hidden="true"><use href="img/icons.svg#activity"/></svg><div class="top"><span class="year">2026</span></div><h3>Activity dashboard</h3><p>A private page that shows who is playing in all four games, and tells my phone when somebody enters.</p><p class="mono">JavaScript</p></li>
-      <li class="rise"><svg class="i mark" aria-hidden="true"><use href="img/icons.svg#heart-pulse"/></svg><div class="top"><span class="year">2026</span></div><h3>Baby Log</h3><p>An Android app where two parents log feeds and diapers. Works offline and syncs between phones.</p><p class="mono">Java, PostgreSQL</p></li>
-      <li class="rise"><svg class="i mark" aria-hidden="true"><use href="img/icons.svg#robot"/></svg><div class="top"><span class="year">2025</span><svg class="i go" aria-hidden="true"><use href="img/icons.svg#github"/></svg></div><h3><a href="https://github.com/Liorb014/TelegramBotAISummarizer">Telegram AI summarizer<span class="vh">, code on GitHub</span></a></h3><p>A bot that sums up a group chat in Hebrew or English with a language model on the same machine. Built with a classmate.</p><p class="mono">Java</p></li>
-      <li class="rise"><svg class="i mark" aria-hidden="true"><use href="img/icons.svg#chat-square-text"/></svg><div class="top"><span class="year">2025</span><svg class="i go" aria-hidden="true"><use href="img/icons.svg#github"/></svg></div><h3><a href="https://github.com/Liorb014/ChatSummarizer">Chat Summarizer<span class="vh">, code on GitHub</span></a></h3><p>An Android prototype that gathers chat notifications behind a floating button.</p><p class="mono">Android</p></li>
-      <li class="rise"><svg class="i mark" aria-hidden="true"><use href="img/icons.svg#book"/></svg><div class="top"><span class="year">2024</span><svg class="i go" aria-hidden="true"><use href="img/icons.svg#github"/></svg></div><h3><a href="https://github.com/Liorb014/knowledge_base_front">Knowledge Base<span class="vh">, code on GitHub</span></a></h3><p>A responsive React front end for organising information, with sign-up and login.</p><p class="mono">React, Vite</p></li>
-      <li class="rise"><svg class="i mark" aria-hidden="true"><use href="img/icons.svg#telegram"/></svg><div class="top"><span class="year">2023</span><svg class="i go" aria-hidden="true"><use href="img/icons.svg#github"/></svg></div><h3><a href="https://github.com/Liorb014/TelegramBot">Telegram bot with a control panel<span class="vh">, code on GitHub</span></a></h3><p>Jokes, quotes and facts from public APIs, with usage charts in a desktop panel. Built in a pair.</p><p class="mono">Java, Swing</p></li>
-      <li class="rise"><svg class="i mark" aria-hidden="true"><use href="img/icons.svg#trophy"/></svg><div class="top"><span class="year">2023</span><svg class="i go" aria-hidden="true"><use href="img/icons.svg#github"/></svg></div><h3><a href="https://github.com/Liorb014/Football">Football league<span class="vh">, code on GitHub</span></a></h3><p>Plays out a season and answers questions about it with Java streams. Built in a pair.</p><p class="mono">Java</p></li>
-      <li class="rise"><svg class="i mark" aria-hidden="true"><use href="img/icons.svg#currency-exchange"/></svg><div class="top"><span class="year">2023</span><svg class="i go" aria-hidden="true"><use href="img/icons.svg#github"/></svg></div><h3><a href="https://github.com/Liorb014/CurrencyExchangeRate-master">Currency rates<span class="vh">, code on GitHub</span></a></h3><p>A desktop app that reads five live exchange rates from the web.</p><p class="mono">Java</p></li>
+      <li class="rise"><svg class="i mark" aria-hidden="true"><use href="img/icons.svg?v=2#android"/></svg><div class="top"><span class="year">2026</span></div><h3>Android apps</h3><p>One shared app shell in Java that turns each of the four games into a phone app.</p><p class="mono">Java, Android</p></li>
+      <li class="rise"><svg class="i mark" aria-hidden="true"><use href="img/icons.svg?v=2#activity"/></svg><div class="top"><span class="year">2026</span></div><h3>Activity dashboard</h3><p>A private page that shows who is playing in all four games, and tells my phone when somebody enters.</p><p class="mono">JavaScript</p></li>
+      <li class="rise"><svg class="i mark" aria-hidden="true"><use href="img/icons.svg?v=2#heart-pulse"/></svg><div class="top"><span class="year">2026</span></div><h3>Baby Log</h3><p>An Android app where two parents log feeds and diapers. Works offline and syncs between phones.</p><p class="mono">Java, PostgreSQL</p></li>
+      <li class="rise"><svg class="i mark" aria-hidden="true"><use href="img/icons.svg?v=2#robot"/></svg><div class="top"><span class="year">2025</span><svg class="i go" aria-hidden="true"><use href="img/icons.svg?v=2#github"/></svg></div><h3><a href="https://github.com/Liorb014/TelegramBotAISummarizer">Telegram AI summarizer<span class="vh">, code on GitHub</span></a></h3><p>A bot that sums up a group chat in Hebrew or English with a language model on the same machine. Built with a classmate.</p><p class="mono">Java</p></li>
+      <li class="rise"><svg class="i mark" aria-hidden="true"><use href="img/icons.svg?v=2#chat-square-text"/></svg><div class="top"><span class="year">2025</span><svg class="i go" aria-hidden="true"><use href="img/icons.svg?v=2#github"/></svg></div><h3><a href="https://github.com/Liorb014/ChatSummarizer">Chat Summarizer<span class="vh">, code on GitHub</span></a></h3><p>An Android prototype that gathers chat notifications behind a floating button.</p><p class="mono">Android</p></li>
+      <li class="rise"><svg class="i mark" aria-hidden="true"><use href="img/icons.svg?v=2#book"/></svg><div class="top"><span class="year">2024</span><svg class="i go" aria-hidden="true"><use href="img/icons.svg?v=2#github"/></svg></div><h3><a href="https://github.com/Liorb014/knowledge_base_front">Knowledge Base<span class="vh">, code on GitHub</span></a></h3><p>A responsive React front end for organising information, with sign-up and login.</p><p class="mono">React, Vite</p></li>
+      <li class="rise"><svg class="i mark" aria-hidden="true"><use href="img/icons.svg?v=2#telegram"/></svg><div class="top"><span class="year">2023</span><svg class="i go" aria-hidden="true"><use href="img/icons.svg?v=2#github"/></svg></div><h3><a href="https://github.com/Liorb014/TelegramBot">Telegram bot with a control panel<span class="vh">, code on GitHub</span></a></h3><p>Jokes, quotes and facts from public APIs, with usage charts in a desktop panel. Built in a pair.</p><p class="mono">Java, Swing</p></li>
+      <li class="rise"><svg class="i mark" aria-hidden="true"><use href="img/icons.svg?v=2#trophy"/></svg><div class="top"><span class="year">2023</span><svg class="i go" aria-hidden="true"><use href="img/icons.svg?v=2#github"/></svg></div><h3><a href="https://github.com/Liorb014/Football">Football league<span class="vh">, code on GitHub</span></a></h3><p>Plays out a season and answers questions about it with Java streams. Built in a pair.</p><p class="mono">Java</p></li>
+      <li class="rise"><svg class="i mark" aria-hidden="true"><use href="img/icons.svg?v=2#currency-exchange"/></svg><div class="top"><span class="year">2023</span><svg class="i go" aria-hidden="true"><use href="img/icons.svg?v=2#github"/></svg></div><h3><a href="https://github.com/Liorb014/CurrencyExchangeRate-master">Currency rates<span class="vh">, code on GitHub</span></a></h3><p>A desktop app that reads five live exchange rates from the web.</p><p class="mono">Java</p></li>
     </ul>
   </div>
 </section>
@@ -216,11 +214,11 @@
   <div class="wrap">
     <div class="title"><h2 id="h-skills">Skills</h2></div>
     <div class="skills">
-      <div class="group rise"><h3>Languages</h3><ul><li style="--c:#f08c1a"><svg class="i" aria-hidden="true"><use href="img/icons.svg#openjdk"/></svg>Java</li><li style="--c:#3b8ad8"><svg class="i" aria-hidden="true"><use href="img/icons.svg#typescript"/></svg>TypeScript</li><li style="--c:#e8c400"><svg class="i" aria-hidden="true"><use href="img/icons.svg#javascript"/></svg>JavaScript</li><li style="--c:#4b8bc8"><svg class="i" aria-hidden="true"><use href="img/icons.svg#python"/></svg>Python</li><li style="--c:#7f9bbd"><svg class="i" aria-hidden="true"><use href="img/icons.svg#c"/></svg>C</li><li style="--c:#2f7fc4"><svg class="i" aria-hidden="true"><use href="img/icons.svg#cplusplus"/></svg>C++</li><li><svg class="i" aria-hidden="true"><use href="img/icons.svg#database"/></svg>SQL</li></ul></div>
-      <div class="group rise"><h3>Backend</h3><ul><li style="--c:#6db33f"><svg class="i" aria-hidden="true"><use href="img/icons.svg#springboot"/></svg>Spring Boot</li><li style="--c:#b9a15c"><svg class="i" aria-hidden="true"><use href="img/icons.svg#hibernate"/></svg>Hibernate</li><li style="--c:#06a894"><svg class="i" aria-hidden="true"><use href="img/icons.svg#fastapi"/></svg>FastAPI</li><li style="--c:#5fa04e"><svg class="i" aria-hidden="true"><use href="img/icons.svg#nodedotjs"/></svg>Node.js</li><li><svg class="i" aria-hidden="true"><use href="img/icons.svg#braces"/></svg>REST</li><li><svg class="i" aria-hidden="true"><use href="img/icons.svg#broadcast"/></svg>WebSockets</li><li><svg class="i" aria-hidden="true"><use href="img/icons.svg#jsonwebtokens"/></svg>JWT</li></ul></div>
-      <div class="group rise"><h3>Frontend</h3><ul><li style="--c:#22b8dc"><svg class="i" aria-hidden="true"><use href="img/icons.svg#react"/></svg>React</li><li style="--c:#8b5cff"><svg class="i" aria-hidden="true"><use href="img/icons.svg#vite"/></svg>Vite</li><li style="--c:#e9582b"><svg class="i" aria-hidden="true"><use href="img/icons.svg#html5"/></svg>HTML</li><li style="--c:#9a5bd6"><svg class="i" aria-hidden="true"><use href="img/icons.svg#css"/></svg>CSS</li></ul></div>
-      <div class="group rise"><h3>Data</h3><ul><li style="--c:#5277e8"><svg class="i" aria-hidden="true"><use href="img/icons.svg#postgresql"/></svg>PostgreSQL</li><li style="--c:#3f8fc0"><svg class="i" aria-hidden="true"><use href="img/icons.svg#mysql"/></svg>MySQL</li><li style="--c:#2b93d8"><svg class="i" aria-hidden="true"><use href="img/icons.svg#sqlite"/></svg>SQLite</li><li style="--c:#ff4d3d"><svg class="i" aria-hidden="true"><use href="img/icons.svg#redis"/></svg>Redis</li></ul></div>
-      <div class="group rise"><h3>DevOps and testing</h3><ul><li style="--c:#2496ed"><svg class="i" aria-hidden="true"><use href="img/icons.svg#docker"/></svg>Docker</li><li style="--c:#4b7bf0"><svg class="i" aria-hidden="true"><use href="img/icons.svg#kubernetes"/></svg>Kubernetes</li><li style="--c:#3a92ff"><svg class="i" aria-hidden="true"><use href="img/icons.svg#githubactions"/></svg>GitHub Actions</li><li style="--c:#f05a3a"><svg class="i" aria-hidden="true"><use href="img/icons.svg#git"/></svg>Git</li><li><svg class="i" aria-hidden="true"><use href="img/icons.svg#render"/></svg>Render</li><li style="--c:#18a0dc"><svg class="i" aria-hidden="true"><use href="img/icons.svg#pytest"/></svg>pytest</li><li style="--c:#7da52a"><svg class="i" aria-hidden="true"><use href="img/icons.svg#vitest"/></svg>Vitest</li></ul></div>
+      <div class="group rise"><h3>Languages</h3><ul><li style="--c:#f08c1a"><svg class="i" aria-hidden="true"><use href="img/icons.svg?v=2#openjdk"/></svg>Java</li><li style="--c:#3b8ad8"><svg class="i" aria-hidden="true"><use href="img/icons.svg?v=2#typescript"/></svg>TypeScript</li><li style="--c:#e8c400"><svg class="i" aria-hidden="true"><use href="img/icons.svg?v=2#javascript"/></svg>JavaScript</li><li style="--c:#4b8bc8"><svg class="i" aria-hidden="true"><use href="img/icons.svg?v=2#python"/></svg>Python</li><li style="--c:#7f9bbd"><svg class="i" aria-hidden="true"><use href="img/icons.svg?v=2#c"/></svg>C</li><li style="--c:#2f7fc4"><svg class="i" aria-hidden="true"><use href="img/icons.svg?v=2#cplusplus"/></svg>C++</li><li><svg class="i" aria-hidden="true"><use href="img/icons.svg?v=2#database"/></svg>SQL</li></ul></div>
+      <div class="group rise"><h3>Backend</h3><ul><li style="--c:#6db33f"><svg class="i" aria-hidden="true"><use href="img/icons.svg?v=2#springboot"/></svg>Spring Boot</li><li style="--c:#b9a15c"><svg class="i" aria-hidden="true"><use href="img/icons.svg?v=2#hibernate"/></svg>Hibernate</li><li style="--c:#06a894"><svg class="i" aria-hidden="true"><use href="img/icons.svg?v=2#fastapi"/></svg>FastAPI</li><li style="--c:#5fa04e"><svg class="i" aria-hidden="true"><use href="img/icons.svg?v=2#nodedotjs"/></svg>Node.js</li><li><svg class="i" aria-hidden="true"><use href="img/icons.svg?v=2#braces"/></svg>REST</li><li><svg class="i" aria-hidden="true"><use href="img/icons.svg?v=2#broadcast"/></svg>WebSockets</li><li><svg class="i" aria-hidden="true"><use href="img/icons.svg?v=2#jsonwebtokens"/></svg>JWT</li></ul></div>
+      <div class="group rise"><h3>Frontend</h3><ul><li style="--c:#22b8dc"><svg class="i" aria-hidden="true"><use href="img/icons.svg?v=2#react"/></svg>React</li><li style="--c:#8b5cff"><svg class="i" aria-hidden="true"><use href="img/icons.svg?v=2#vite"/></svg>Vite</li><li style="--c:#e9582b"><svg class="i" aria-hidden="true"><use href="img/icons.svg?v=2#html5"/></svg>HTML</li><li style="--c:#9a5bd6"><svg class="i" aria-hidden="true"><use href="img/icons.svg?v=2#css"/></svg>CSS</li></ul></div>
+      <div class="group rise"><h3>Data</h3><ul><li style="--c:#5277e8"><svg class="i" aria-hidden="true"><use href="img/icons.svg?v=2#postgresql"/></svg>PostgreSQL</li><li style="--c:#3f8fc0"><svg class="i" aria-hidden="true"><use href="img/icons.svg?v=2#mysql"/></svg>MySQL</li><li style="--c:#2b93d8"><svg class="i" aria-hidden="true"><use href="img/icons.svg?v=2#sqlite"/></svg>SQLite</li><li style="--c:#ff4d3d"><svg class="i" aria-hidden="true"><use href="img/icons.svg?v=2#redis"/></svg>Redis</li></ul></div>
+      <div class="group rise"><h3>DevOps and testing</h3><ul><li style="--c:#2496ed"><svg class="i" aria-hidden="true"><use href="img/icons.svg?v=2#docker"/></svg>Docker</li><li style="--c:#4b7bf0"><svg class="i" aria-hidden="true"><use href="img/icons.svg?v=2#kubernetes"/></svg>Kubernetes</li><li style="--c:#3a92ff"><svg class="i" aria-hidden="true"><use href="img/icons.svg?v=2#githubactions"/></svg>GitHub Actions</li><li style="--c:#f05a3a"><svg class="i" aria-hidden="true"><use href="img/icons.svg?v=2#git"/></svg>Git</li><li><svg class="i" aria-hidden="true"><use href="img/icons.svg?v=2#render"/></svg>Render</li><li style="--c:#18a0dc"><svg class="i" aria-hidden="true"><use href="img/icons.svg?v=2#pytest"/></svg>pytest</li><li style="--c:#7da52a"><svg class="i" aria-hidden="true"><use href="img/icons.svg?v=2#vitest"/></svg>Vitest</li></ul></div>
     </div>
   </div>
 </section>
@@ -244,11 +242,11 @@
 <section class="end" id="contact" aria-labelledby="h-contact">
   <h2 id="h-contact">Get in touch</h2>
   <p>I'm looking for a junior full-stack role.</p>
-  <p class="actions"><a class="btn big" href="mailto:Liorb014@gmail.com"><svg class="i" aria-hidden="true"><use href="img/icons.svg#envelope"/></svg>Liorb014@gmail.com</a></p>
+  <p class="actions"><a class="btn big" href="mailto:Liorb014@gmail.com"><svg class="i" aria-hidden="true"><use href="img/icons.svg?v=2#envelope"/></svg>Liorb014@gmail.com</a></p>
   <ul>
-    <li><a href="https://github.com/Liorb014"><svg class="i" aria-hidden="true"><use href="img/icons.svg#github"/></svg>GitHub</a></li>
-    <li><a href="https://www.linkedin.com/in/lior-biran-090983190"><svg class="i" aria-hidden="true"><use href="img/icons.svg#linkedin"/></svg>LinkedIn</a></li>
-    <li><a href="Lior-Biran-Resume.pdf"><svg class="i" aria-hidden="true"><use href="img/icons.svg#file-earmark-text"/></svg>Resume</a></li>
+    <li><a href="https://github.com/Liorb014"><svg class="i" aria-hidden="true"><use href="img/icons.svg?v=2#github"/></svg>GitHub</a></li>
+    <li><a href="https://www.linkedin.com/in/lior-biran-090983190"><svg class="i" aria-hidden="true"><use href="img/icons.svg?v=2#linkedin"/></svg>LinkedIn</a></li>
+    <li><a href="Lior-Biran-Resume.pdf"><svg class="i" aria-hidden="true"><use href="img/icons.svg?v=2#file-earmark-text"/></svg>Resume</a></li>
   </ul>
 </section>
 
@@ -258,6 +256,6 @@
 
 <script type="module" src="js/island.js?v=2"></script>
 <script type="module" src="js/sum.js"></script>
-<script type="module" src="js/page.js?v=3"></script>
+<script type="module" src="js/page.js?v=4"></script>
 </body>
 </html>

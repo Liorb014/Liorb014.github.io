@@ -1,8 +1,7 @@
-// The bar: marks the section in view, slides the light under it, and opens as a menu on a phone.
-const isle = document.getElementById('isle');
-const burger = document.getElementById('burger');
-const links = [...isle.querySelectorAll('nav a')];
-const glide = isle.querySelector('.glide');
+// The dock: marks the section in view and slides the light to it.
+const bar = document.getElementById('bar');
+const links = [...bar.querySelectorAll('nav a')];
+const glide = bar.querySelector('.glide');
 const parts = links.map((a) => document.querySelector(a.hash));
 
 let lit = null;
@@ -33,15 +32,24 @@ addEventListener('resize', slide);
 document.fonts?.ready.then(slide);
 mark();
 
-const menu = (open) => {
-  isle.classList.toggle('unfold', open);
-  burger.setAttribute('aria-expanded', String(open));
+// Dark mode: follows the phone or computer until the button is pressed, then keeps the choice.
+const mode = document.getElementById('mode');
+const root = document.documentElement;
+const system = matchMedia('(prefers-color-scheme: dark)');
+const wear = (theme) => {
+  root.dataset.theme = theme;
+  mode.setAttribute('aria-pressed', String(theme === 'dark'));
+  document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#0b0d14' : '#ffffff';
 };
-const isOpen = () => isle.classList.contains('unfold');
-burger.addEventListener('click', () => menu(!isOpen()));
-isle.addEventListener('click', (e) => { if (e.target.closest('a')) menu(false); });
-document.addEventListener('pointerdown', (e) => { if (isOpen() && !isle.contains(e.target)) menu(false); });
-addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen()) { menu(false); burger.focus(); } });
+const saved = () => { try { return localStorage.getItem('theme'); } catch { return null; } };
+wear(root.dataset.theme === 'dark' ? 'dark' : 'light');
+mode.hidden = false;
+mode.addEventListener('click', () => {
+  const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  wear(theme);
+  try { localStorage.setItem('theme', theme); } catch { /* the choice lasts until the page is closed */ }
+});
+system.addEventListener('change', (e) => { if (!saved()) wear(e.matches ? 'dark' : 'light'); });
 
 // Long explanations start closed where there is little room.
 if (matchMedia('(max-width: 1040px), (max-height: 779px)').matches) document.querySelectorAll('details.facts').forEach((d) => { d.open = false; });
