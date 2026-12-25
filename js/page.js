@@ -34,10 +34,10 @@ document.fonts?.ready.then(slide);
 mark();
 
 const menu = (open) => {
-  isle.classList.toggle('open', open);
+  isle.classList.toggle('unfold', open);
   burger.setAttribute('aria-expanded', String(open));
 };
-const isOpen = () => isle.classList.contains('open');
+const isOpen = () => isle.classList.contains('unfold');
 burger.addEventListener('click', () => menu(!isOpen()));
 isle.addEventListener('click', (e) => { if (e.target.closest('a')) menu(false); });
 document.addEventListener('pointerdown', (e) => { if (isOpen() && !isle.contains(e.target)) menu(false); });
