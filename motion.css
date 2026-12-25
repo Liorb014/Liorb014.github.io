@@ -1,7 +1,7 @@
 /* The moving parts: the honeycomb, the name, calling the winner, turning devices, the AutoOps replay, skills and projects. Their scripts are in js/. */
-:root{--hex-line:#1f5eff12;--hex-glow:.17;--lit:#fff}
-[data-theme=dark]{--hex-line:#9db8ff14;--hex-glow:.3;--lit:#131722}
-.end{--hex-line:#ffffff12;--hex-glow:.2}
+:root{--hex-line:#1f5eff14;--hex-glow:.34;--lit:#fff}
+[data-theme=dark]{--hex-line:#9db8ff16;--hex-glow:.46;--lit:#131722}
+.end{--hex-line:#ffffff14;--hex-glow:.3}
 
 .hero,.end{isolation:isolate}
 .field{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none;-webkit-mask:linear-gradient(#000 72%,transparent);mask:linear-gradient(#000 72%,transparent)}
@@ -15,7 +15,10 @@
 /* The live game: who wins? */
 .ask{display:flex;flex-wrap:wrap;gap:0 8px;margin-bottom:10px;font-size:14px;line-height:1.45}
 .ask b{color:var(--text);font-weight:700}
-.seats li{display:block;padding:0;border:0;border-radius:14px;background:none}
+.score:not(.seats) li{min-height:62px;border-radius:14px}
+.controls[hidden]{display:flex;visibility:hidden}
+.tell{min-height:44px}
+.seats li{display:block;min-height:0;padding:0;border:0;border-radius:14px;background:none}
 .seat{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:7px 8px;width:100%;min-height:62px;padding:9px 11px 10px;border:1px solid var(--line);border-radius:14px;background:var(--ctl);color:var(--muted);font-size:14px;line-height:1.3;text-align:left;transition:border-color .25s,background-color .25s,box-shadow .25s,transform .25s}
 .seat:hover{border-color:var(--accent);transform:translateY(-2px)}
 .seat:active{transform:none}
@@ -23,7 +26,7 @@
 .who i{width:10px;height:10px;flex:none;border-radius:3px;background:var(--p);box-shadow:inset 0 0 0 1px #0003}
 .who b{display:inline-block;margin-left:auto;color:var(--text);font-size:16px;font-weight:800;font-variant-numeric:tabular-nums}
 .chance{height:6px;overflow:hidden;border-radius:9px;background:var(--chip)}
-.chance i{display:block;height:100%;border-radius:inherit;background:var(--p);box-shadow:inset 0 0 0 1px #0002;transform:scaleX(.02);transform-origin:0 50%;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.chance i{display:block;width:100%;height:100%;border-radius:inherit;background:var(--p);box-shadow:inset 0 0 0 1px #0002;transform:scaleX(.02);transform-origin:0 50%;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .pc{min-width:4ch;color:var(--faint);font:500 12px/1 var(--mono);text-align:right}
 .plain .seat{min-height:44px}
 .plain :is(.chance,.pc){display:none}
@@ -50,6 +53,7 @@
 @media (hover:hover){
   .drop nav a .i{transform:translateY(calc(var(--near,0)*-7px)) scale(calc(1 + var(--near,0)*.42));transition:transform .16s ease-out}
   .drop nav a:hover .i{transform:translateY(calc(var(--near,0)*-7px)) scale(calc(1 + var(--near,0)*.42))}
+  .drop nav a[aria-current] .i,.drop nav a[aria-current]:hover .i{transform:scale(calc(1 + var(--near,0)*.16))}
 }
 
 /* AutoOps, acted out */
@@ -80,9 +84,9 @@
 .rail button::before{content:"";display:inline-block;width:10px;height:10px;margin-right:10px;border-radius:50%;background:var(--a)}
 .hint{min-height:3.2em;margin-top:14px;font-size:16px;line-height:1.6}
 .rail button,.group li{transition:opacity .35s,border-color .35s,background-color .35s,box-shadow .35s,transform .35s cubic-bezier(.3,1.6,.4,1)}
-.group li.ask{padding:0;font-size:15px}
+.group li.tap{padding:0;font-size:15px}
 .group li button{display:flex;align-items:center;gap:10px;min-height:42px;padding:0 15px 0 13px;border:0;border-radius:inherit;background:none;font-weight:inherit}
-@media (hover:hover){.rail button:hover,.group li.ask:hover{border-color:var(--accent);transform:translateY(-2px)}}
+@media (hover:hover){.rail button:hover,.group li.tap:hover{border-color:var(--accent);transform:translateY(-2px)}}
 .skills .dim,.rail .dim{opacity:.36}
 .rail .lit,.group li.lit{border-color:var(--on);background:color-mix(in srgb,var(--on) 15%,var(--lit));box-shadow:0 0 0 1px var(--on),0 12px 24px -14px var(--on);transform:translateY(-2px) scale(1.03)}
 

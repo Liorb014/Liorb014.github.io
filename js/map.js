@@ -29,7 +29,7 @@ const skills = [...wrap.querySelectorAll('.group li')].map((li) => {
   el.type = 'button';
   el.append(...li.childNodes);
   li.append(el);
-  li.classList.add('ask');
+  li.classList.add('tap');
   return { name, el: li, button: el, big, few };
 });
 

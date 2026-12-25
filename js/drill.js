@@ -53,9 +53,10 @@ buttons.forEach((b, i) => { b.setAttribute('aria-pressed', 'false'); b.onclick =
 panel.querySelector('.try').append(...buttons);
 flow.after(panel);
 
-// The first one plays by itself when the card comes into view.
+// The first one plays by itself when the card comes to rest in view.
+let soon = 0;
 new IntersectionObserver(([e], me) => {
-  if (!e.isIntersecting) return;
-  me.disconnect();
-  if (!run) play(CASES[0], buttons);
+  clearTimeout(soon);
+  if (run) me.disconnect();
+  else if (e.isIntersecting) soon = setTimeout(() => { if (!run) play(CASES[0], buttons); }, 700);
 }, { threshold: 0.6 }).observe(panel);

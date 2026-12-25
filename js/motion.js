@@ -1,7 +1,7 @@
 // The page's own movement: the honeycomb, the name, and the devices that turn towards the visitor.
-import { Field } from './field.js';
-import './drill.js';
-import './map.js';
+import { Field } from './field.js?v=2';
+import './drill.js?v=2';
+import './map.js?v=2';
 
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const touch = matchMedia('(hover: none)').matches;

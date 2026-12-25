@@ -14,8 +14,8 @@ let engine, game, drawn, seed = OPENING.seed, playing = !still, seen = true, tim
 let told = 0, choice = null, ended = false, calls = 0, right = 0;
 
 /* The players: a button each, with their points and their chance to win. */
-const ask = Object.assign(document.createElement('p'), { className: 'ask' });
-const sims = Object.assign(document.createElement('p'), { className: 'sims' });
+const ask = $('ask');
+const sims = $('sims');
 const seats = PLAYERS.map((p, i) => {
   const el = document.createElement('button');
   el.type = 'button';
@@ -69,6 +69,7 @@ function hear({ data: { id, wins, played } }) {
   odds = odds ? odds.map((o, i) => o * 0.4 + now[i] * 0.6) : now;
   show();
 }
+const plain = () => { score.classList.add('plain'); sims.hidden = true; };
 function show() {
   if (!odds) return;
   const shown = ended ? PLAYERS.map((_, i) => Number(i === game.winner)) : odds;
@@ -77,9 +78,8 @@ function show() {
     s.pc.textContent = `${Math.round(shown[i] * 100)}%`;
     s.pc.setAttribute('aria-label', `${Math.round(shown[i] * 100)} percent to win`);
   });
-  sims.innerHTML = 'The odds are real: your browser keeps playing the game to its end, <b></b> times so far.';
+  sims.innerHTML = 'Your browser played <b></b> games ahead to get these odds.';
   sims.firstElementChild.textContent = games.toLocaleString('en-US');
-  sims.hidden = false;
 }
 
 /** Swaps only the parts of the drawing that changed, so the waves keep moving. */
@@ -175,15 +175,12 @@ async function start() {
   score.classList.add('seats');
   score.removeAttribute('aria-label');
   score.replaceChildren(...seats.map((s) => { const li = document.createElement('li'); li.append(s.el); return li; }));
-  sims.hidden = true;
-  score.before(ask);
-  score.after(sims);
   try {
     worker = new Worker(new URL('./odds.js', import.meta.url), { type: 'module' });
     worker.onmessage = hear;
-    worker.onerror = () => { worker = null; score.classList.add('plain'); };
+    worker.onerror = () => { worker = null; plain(); };
     guess();
-  } catch { score.classList.add('plain'); }
+  } catch { plain(); }
 
   const pause = $('pause');
   const label = () => { pause.textContent = playing ? 'Pause' : 'Play'; };

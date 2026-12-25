@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="mix.css?v=5">
 <link rel="stylesheet" href="bar.css?v=2">
 <link rel="stylesheet" href="dark.css?v=1">
-<script>if(location.search==="?try")document.write('<link rel="stylesheet" href="motion.css?v=1">')</script>
+<script>if(location.search==="?try")document.write('<link rel="stylesheet" href="motion.css?v=2">')</script>
 </head>
 <body>
 <a class="skip" href="#projects">Skip to the projects</a>
@@ -69,12 +69,14 @@
       <div class="chrome"><b>Colonist Rush</b><span class="live">My AI bots, playing now</span></div>
       <div class="board-box" id="board"><img src="img/island.webp" width="1400" height="1072" alt="An island of numbered hexagon tiles with the roads, settlements and cities of four players, from the game Colonist Rush."></div>
       <figcaption>
+        <p class="ask" id="ask"><b>Four bots, one island.</b></p>
         <ul class="score" id="score" aria-label="Points">
           <li><i style="background:#ff5a5f"></i>Mira <b>4</b></li>
           <li><i style="background:#ffb400"></i>Theo <b>6</b></li>
           <li><i style="background:#f4f1ea"></i>Ines <b>4</b></li>
           <li><i style="background:#a06bff"></i>Omar <b>4</b></li>
         </ul>
+        <p class="sims" id="sims">The odds come in a moment.</p>
         <div class="tell">
           <p id="say">They are 46 turns in.</p>
           <p class="controls" id="controls" hidden>
@@ -255,7 +257,7 @@
 
 <footer><div class="wrap">Lior Biran, 2026</div></footer>
 
-<script type="module">if(location.search==="?try"){import("./js/live.js?v=1");import("./js/motion.js?v=1")}else import("./js/island.js?v=2")</script>
+<script type="module">if(location.search==="?try"){import("./js/live.js?v=2");import("./js/motion.js?v=2")}else import("./js/island.js?v=2")</script>
 <script type="module" src="js/sum.js"></script>
 <script type="module" src="js/page.js?v=6"></script>
 </body>
