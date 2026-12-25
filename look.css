@@ -17,7 +17,7 @@
   --sans:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,Consolas,monospace;
 }
 html{background:#fff}
-.hero{background:radial-gradient(48% 62% at 88% 12%,#cfe0ff,transparent 72%),radial-gradient(40% 52% at 58% 100%,#ffe1ec,transparent 72%),radial-gradient(38% 50% at 4% 0%,#e3f8ee,transparent 72%),#fff}
+.hero{background:linear-gradient(transparent 62%,#fff),radial-gradient(48% 62% at 88% 12%,#cfe0ff,transparent 72%),radial-gradient(40% 52% at 58% 100%,#ffe1ec,transparent 72%),radial-gradient(38% 50% at 4% 0%,#e3f8ee,transparent 72%),#fff}
 h1{letter-spacing:-.055em}
 .tagline{font-weight:700}
 .btn,.mini{font-weight:600}
@@ -30,4 +30,4 @@ h1{letter-spacing:-.055em}
 .contact{border:0;background:radial-gradient(40% 80% at 20% 100%,#cfe0ff,transparent 72%),radial-gradient(40% 80% at 80% 100%,#ffe1ec,transparent 72%)}
 footer{background:#fff}
 .shot{background:radial-gradient(90% 110% at 0% 0%,color-mix(in srgb,var(--a) 46%,#fff),transparent 75%),linear-gradient(135deg,color-mix(in srgb,var(--a) 24%,#fff),color-mix(in srgb,var(--b) 48%,#fff))}
-@media (max-width:640px){.hero{background:radial-gradient(460px 420px at 100% 4%,#cfe0ff,transparent 72%),radial-gradient(420px 420px at 0% 60%,#ffe1ec,transparent 72%),radial-gradient(420px 380px at 100% 100%,#e3f8ee,transparent 72%),#fff}}
+@media (max-width:640px){.hero{background:linear-gradient(transparent 80%,#fff),radial-gradient(460px 420px at 100% 4%,#cfe0ff,transparent 72%),radial-gradient(420px 420px at 0% 60%,#ffe1ec,transparent 72%),radial-gradient(420px 380px at 100% 100%,#e3f8ee,transparent 72%),#fff}}
