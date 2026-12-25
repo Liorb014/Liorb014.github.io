@@ -1,0 +1,320 @@
+import { TWO_TWELVE } from './types.js';
+import { shuffle } from './rng.js';
+const SQRT3 = Math.sqrt(3);
+export const HEX_DIRS = [
+    [1, 0],
+    [1, -1],
+    [0, -1],
+    [-1, 0],
+    [-1, 1],
+    [0, 1],
+];
+export const PIPS = { 2: 1, 3: 2, 4: 3, 5: 4, 6: 5, 8: 5, 9: 4, 10: 3, 11: 2, 12: 1 };
+export const paysOn = (token, sum) => (token === TWO_TWELVE ? sum === 2 || sum === 12 : token === sum);
+export const tokenPips = (token) => (token === TWO_TWELVE ? PIPS[2] + PIPS[12] : PIPS[token]);
+export const tokenLabel = (token) => (token === TWO_TWELVE ? '2·12' : String(token));
+export function hexToPixel(q, r) {
+    return { x: SQRT3 * (q + r / 2), y: 1.5 * r };
+}
+export function hexCorner(x, y, i) {
+    const a = (Math.PI / 180) * (60 * i - 30);
+    return { x: x + Math.cos(a), y: y + Math.sin(a) };
+}
+export const SIDE_DIRS = [
+    [1, 0],
+    [0, 1],
+    [-1, 1],
+    [-1, 0],
+    [0, -1],
+    [1, -1],
+];
+export const axialDist = (q, r) => (Math.abs(q) + Math.abs(r) + Math.abs(q + r)) / 2;
+export const cellKey = (q, r) => `${q},${r}`;
+const BASE_TERRAINS = [
+    ...Array(4).fill('timber'),
+    ...Array(3).fill('clay'),
+    ...Array(4).fill('fiber'),
+    ...Array(4).fill('grain'),
+    ...Array(3).fill('iron'),
+];
+const EXTRA_TERRAINS = ['timber', 'grain', 'fiber', 'clay', 'iron'];
+export function terrainMix(n, rng) {
+    const out = [];
+    while (out.length + BASE_TERRAINS.length <= n)
+        out.push(...BASE_TERRAINS);
+    for (let i = 0; out.length < n; i++)
+        out.push(EXTRA_TERRAINS[i % EXTRA_TERRAINS.length]);
+    return shuffle(out, rng);
+}
+const BASE_NUMBERS = [2, 3, 3, 4, 4, 5, 5, 6, 6, 8, 8, 9, 9, 10, 10, 11, 11, 12];
+const NUMBERS_BY_VALUE = [6, 8, 5, 9, 4, 10, 3, 11, 5, 9, 4, 10, 6, 8, 3, 11, 2, 12];
+export function numberTokens(n) {
+    const out = [];
+    while (out.length + BASE_NUMBERS.length <= n)
+        out.push(...BASE_NUMBERS);
+    return [...out, ...NUMBERS_BY_VALUE.slice(0, n - out.length)];
+}
+const FREED_NUMBERS = [3, 4, 5, 6, 8, 9, 10, 11];
+const freedNumber = (rng) => FREED_NUMBERS[Math.floor(rng() * FREED_NUMBERS.length)];
+function dealTokens(n, twoTwelve, rng) {
+    const tokens = numberTokens(n);
+    if (!twoTwelve)
+        return tokens;
+    const count = (v) => tokens.filter((t) => t === v).length;
+    const out = tokens.filter((t) => t !== 2 && t !== 12);
+    for (let k = Math.max(count(2), count(12)); k > 0; k--)
+        out.push(TWO_TWELVE);
+    while (out.length < n)
+        out.push(freedNumber(rng));
+    return out;
+}
+export function harborTypes(size) {
+    const specific = ['timber', 'clay', 'fiber', 'grain', 'iron'];
+    if (size === 'standard')
+        return [...Array(4).fill('any'), ...specific];
+    if (size === 'large')
+        return [...Array(5).fill('any'), ...specific, 'fiber'];
+    return [...Array(6).fill('any'), ...specific, 'fiber', 'grain'];
+}
+export function growBlob(start, count, allowed, rng) {
+    const blob = new Map([[cellKey(start[0], start[1]), [start[0], start[1]]]]);
+    while (blob.size < count) {
+        const cand = new Map();
+        for (const [q, r] of blob.values()) {
+            for (const [dq, dr] of HEX_DIRS) {
+                const nq = q + dq;
+                const nr = r + dr;
+                const k = cellKey(nq, nr);
+                if (blob.has(k) || cand.has(k) || !allowed(nq, nr))
+                    continue;
+                let n = 0;
+                for (const [eq, er] of HEX_DIRS)
+                    if (blob.has(cellKey(nq + eq, nr + er)))
+                        n++;
+                cand.set(k, { q: nq, r: nr, w: n * n * n });
+            }
+        }
+        const list = [...cand.values()];
+        if (!list.length)
+            break;
+        const total = list.reduce((s, c) => s + c.w, 0);
+        let roll = rng() * total;
+        let chosen = list[list.length - 1];
+        for (const c of list) {
+            roll -= c.w;
+            if (roll <= 0) {
+                chosen = c;
+                break;
+            }
+        }
+        blob.set(cellKey(chosen.q, chosen.r), [chosen.q, chosen.r]);
+    }
+    return [...blob.values()];
+}
+export function placeNumbers(cells, rng, twoTwelve) {
+    const terrainOf = (c) => (c.kind === 'fog' ? c.hidden ?? null : c.terrain);
+    const producing = cells.flatMap((c, i) => (terrainOf(c) && terrainOf(c) !== 'wasteland' ? [i] : []));
+    const fixed = new Map(producing.flatMap((i) => (cells[i].number ? [[i, cells[i].number]] : [])));
+    let freed = 0;
+    if (twoTwelve) {
+        const twos = [...fixed].flatMap(([i, t]) => (t === 2 ? [i] : []));
+        const twelves = [...fixed].flatMap(([i, t]) => (t === 12 ? [i] : []));
+        for (let k = 0; k < Math.max(twos.length, twelves.length); k++) {
+            fixed.set(twos[k] ?? twelves[k], TWO_TWELVE);
+            if (k < twos.length && k < twelves.length) {
+                fixed.delete(twelves[k]);
+                freed++;
+            }
+        }
+    }
+    const at = new Map(cells.map((c, i) => [cellKey(c.q, c.r), i]));
+    const near = cells.map((c) => HEX_DIRS.flatMap(([dq, dr]) => at.get(cellKey(c.q + dq, c.r + dr)) ?? []));
+    const open = producing.filter((i) => !fixed.has(i));
+    const tokens = dealTokens(open.length - freed, twoTwelve, rng);
+    for (let k = 0; k < freed; k++)
+        tokens.push(freedNumber(rng));
+    const isHot = (n) => n === 6 || n === 8;
+    const isGold = (i) => terrainOf(cells[i]) === 'gold';
+    let best = cells.map(() => null);
+    let bestBad = Infinity;
+    for (let attempt = 0; attempt < 400 && bestBad > 0; attempt++) {
+        const nums = cells.map((_, i) => fixed.get(i) ?? null);
+        const order = shuffle([...open], rng);
+        const free = new Set(order);
+        for (const t of tokens.filter(isHot)) {
+            const pick = order.find((i) => free.has(i) && !isGold(i) && !near[i].some((j) => isHot(nums[j]))) ??
+                order.find((i) => free.has(i) && !isGold(i)) ??
+                order.find((i) => free.has(i));
+            nums[pick] = t;
+            free.delete(pick);
+        }
+        const rest = shuffle(tokens.filter((t) => !isHot(t)), rng);
+        for (const i of order)
+            if (free.has(i))
+                nums[i] = rest.pop();
+        let bad = 0;
+        for (const i of producing) {
+            for (const j of near[i]) {
+                if (j < i || nums[j] === null)
+                    continue;
+                if (nums[i] === nums[j] || (isHot(nums[i]) && isHot(nums[j])))
+                    bad++;
+            }
+        }
+        if (bad < bestBad) {
+            bestBad = bad;
+            best = nums;
+        }
+    }
+    return best;
+}
+export function assembleBoard(spec, rng, deal = {}) {
+    const numbers = placeNumbers(spec.cells, rng, deal.twoTwelve ?? false);
+    const hexes = spec.cells.map((c, id) => ({
+        id,
+        q: c.q,
+        r: c.r,
+        ...hexToPixel(c.q, c.r),
+        kind: c.kind,
+        terrain: c.kind === 'land' ? c.terrain : null,
+        number: c.kind === 'land' ? numbers[id] : null,
+        home: c.home,
+        vertices: [],
+        edges: [],
+    }));
+    const fog = new Map();
+    spec.cells.forEach((c, id) => {
+        if (c.kind === 'fog')
+            fog.set(id, { terrain: c.hidden ?? null, number: numbers[id] });
+    });
+    const vertices = [];
+    const vIndex = new Map();
+    for (const h of hexes) {
+        for (let i = 0; i < 6; i++) {
+            const p = hexCorner(h.x, h.y, i);
+            const k = `${Math.round(p.x * 1000)},${Math.round(p.y * 1000)}`;
+            let id = vIndex.get(k);
+            if (id === undefined) {
+                id = vertices.length;
+                vIndex.set(k, id);
+                vertices.push({ id, x: p.x, y: p.y, hexes: [], edges: [], neighbors: [], harbor: null });
+            }
+            vertices[id].hexes.push(h.id);
+            h.vertices.push(id);
+        }
+    }
+    const edges = [];
+    const eIndex = new Map();
+    for (const h of hexes) {
+        for (let i = 0; i < 6; i++) {
+            const a = h.vertices[i];
+            const b = h.vertices[(i + 1) % 6];
+            const k = a < b ? `${a}-${b}` : `${b}-${a}`;
+            let id = eIndex.get(k);
+            if (id === undefined) {
+                id = edges.length;
+                eIndex.set(k, id);
+                edges.push({ id, a: Math.min(a, b), b: Math.max(a, b), hexes: [] });
+                vertices[a].edges.push(id);
+                vertices[b].edges.push(id);
+                vertices[a].neighbors.push(b);
+                vertices[b].neighbors.push(a);
+            }
+            edges[id].hexes.push(h.id);
+            h.edges.push(id);
+        }
+    }
+    const keys = new Set(hexes.map((h) => cellKey(h.q, h.r)));
+    const ring = new Set();
+    const sea = [];
+    for (const h of hexes) {
+        for (const [dq, dr] of HEX_DIRS) {
+            const q = h.q + dq;
+            const r = h.r + dr;
+            const k = cellKey(q, r);
+            if (keys.has(k) || ring.has(k))
+                continue;
+            ring.add(k);
+            sea.push({ q, r, ...hexToPixel(q, r) });
+        }
+    }
+    const harbors = spec.fixedHarbors?.length
+        ? fixedHarbors(hexes, vertices, edges, spec.fixedHarbors)
+        : placeHarbors(hexes, vertices, edges, spec.harbors, rng);
+    const id = Math.random().toString(36).slice(2, 10);
+    return { board: { id, map: spec.map, ...(spec.theme ? { theme: spec.theme } : {}), size: spec.size, seafaring: spec.seafaring, hexes, vertices, edges, harbors, sea }, fog };
+}
+function placeHarbors(hexes, vertices, edges, types, rng) {
+    const land = hexes.filter((h) => h.kind === 'land');
+    const cx = land.reduce((s, h) => s + h.x, 0) / land.length;
+    const cy = land.reduce((s, h) => s + h.y, 0) / land.length;
+    const mid = (e) => ({ x: (vertices[e.a].x + vertices[e.b].x) / 2, y: (vertices[e.a].y + vertices[e.b].y) / 2 });
+    const nearFog = (e) => [e.a, e.b].some((v) => vertices[v].hexes.some((h) => hexes[h].kind === 'fog'));
+    const isCoast = (e) => {
+        const kinds = e.hexes.map((h) => hexes[h].kind);
+        return kinds.filter((k) => k === 'land').length === 1 && kinds.every((k) => k !== 'fog') && !nearFog(e);
+    };
+    const coastal = edges
+        .filter(isCoast)
+        .map((e) => ({ e, angle: Math.atan2(mid(e).y - cy, mid(e).x - cx) }))
+        .sort((a, b) => a.angle - b.angle)
+        .map((c) => c.e);
+    if (!coastal.length)
+        return [];
+    const n = Math.min(types.length, Math.floor(coastal.length / 3));
+    const step = coastal.length / n;
+    const offset = rng() * step;
+    const blocked = new Set();
+    const used = new Set();
+    const chosen = [];
+    const find = (start, strict) => {
+        for (let k = 0; k < coastal.length; k++) {
+            const e = coastal[(start + k) % coastal.length];
+            const taken = strict ? blocked : used;
+            if (!chosen.includes(e) && !taken.has(e.a) && !taken.has(e.b))
+                return e;
+        }
+        return undefined;
+    };
+    for (let i = 0; i < n; i++) {
+        const start = Math.floor(offset + i * step);
+        const e = find(start, true) ?? find(start, false);
+        if (!e)
+            break;
+        chosen.push(e);
+        for (const v of [e.a, e.b]) {
+            used.add(v);
+            blocked.add(v);
+            for (const nb of vertices[v].neighbors)
+                blocked.add(nb);
+        }
+    }
+    const kinds = shuffle([...types], rng);
+    return chosen.map((e, i) => harborOn(hexes, vertices, e, kinds[i]));
+}
+function harborOn(hexes, vertices, e, type) {
+    vertices[e.a].harbor = type;
+    vertices[e.b].harbor = type;
+    const m = { x: (vertices[e.a].x + vertices[e.b].x) / 2, y: (vertices[e.a].y + vertices[e.b].y) / 2 };
+    const shore = hexes[e.hexes.find((h) => hexes[h].kind === 'land')];
+    const dx = m.x - shore.x;
+    const dy = m.y - shore.y;
+    const len = Math.hypot(dx, dy);
+    return { edge: e.id, type, x: m.x + (dx / len) * 0.62, y: m.y + (dy / len) * 0.62 };
+}
+function fixedHarbors(hexes, vertices, edges, list) {
+    const at = new Map(hexes.map((h) => [cellKey(h.q, h.r), h]));
+    const out = [];
+    for (const f of list) {
+        const h = at.get(cellKey(f.q, f.r));
+        if (!h || h.kind !== 'land')
+            continue;
+        const e = edges[h.edges[f.side]];
+        if (!e || e.hexes.some((x) => x !== h.id && hexes[x].kind !== 'sea'))
+            continue;
+        if ([e.a, e.b].some((v) => vertices[v].harbor || vertices[v].hexes.some((x) => hexes[x].kind === 'fog')))
+            continue;
+        out.push(harborOn(hexes, vertices, e, f.type));
+    }
+    return out;
+}
