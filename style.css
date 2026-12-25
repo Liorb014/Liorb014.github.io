@@ -134,7 +134,7 @@ dd{font-size:15px;line-height:1.55}
 
 /* Colonist Rush, the wide one */
 .full{flex-direction:row-reverse;align-items:stretch}
-.full .shot{width:58%;height:auto;min-height:500px;border:0;border-left:1px solid var(--line);background:radial-gradient(520px 380px at 60% 40%,#235c9b,#0f2543 75%)}
+.full .shot{width:58%;height:auto;min-height:472px;border:0;border-left:1px solid var(--line);background:radial-gradient(520px 380px at 60% 40%,#235c9b,#0f2543 75%)}
 .full .shot picture{position:absolute;left:44px;top:48px;width:820px;height:auto}
 .full .shot img{height:auto;border:1px solid #3a5a86;border-radius:14px;box-shadow:0 30px 70px -20px #000000b3}
 .full .body{padding:36px 36px 18px}
@@ -255,7 +255,8 @@ footer{padding:24px 0 32px;border-top:1px solid #172036;color:var(--faint);font-
   .grid{gap:16px}
   .card,.more li,.group{border-radius:16px}
   .shot,.full .shot{height:228px}
-  .full .shot picture{left:20px;top:22px;width:560px}
+  .full .shot picture{left:20px;top:22px;width:470px}
+  #casino-81 .shot img{object-position:50% 12%}
   .framed .shot picture{left:18px;right:18px;top:20px}
   .body,.full .body{padding:20px 20px 6px}
   h3{font-size:22px}
@@ -309,5 +310,6 @@ footer{padding:24px 0 32px;border-top:1px solid #172036;color:var(--faint);font-
     @keyframes rise{from{opacity:.0;transform:translateY(36px)}}
   }
 }
+@media (max-width:350px){.bar nav a{padding:0 6px}}
 @media (max-width:640px){.flow li:not(:last-child)::before{animation:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
