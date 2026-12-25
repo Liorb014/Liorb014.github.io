@@ -30,7 +30,7 @@
 
 /* Projects, one screen each */
 .stack{display:grid;gap:22px;padding:0 18px}
-.band{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);align-items:center;gap:clamp(32px,5vw,84px);min-height:min(780px,calc(100vh - 124px));padding:44px clamp(28px,5vw,84px);overflow:hidden;border:1px solid #ffffffb3;border-radius:44px;background:radial-gradient(70% 90% at 0% 0%,color-mix(in srgb,var(--a) 34%,#fff),transparent 78%),linear-gradient(135deg,color-mix(in srgb,var(--a) 17%,#fff),color-mix(in srgb,var(--b) 32%,#fff));box-shadow:0 -14px 50px -26px #0a0f1f59}
+.band{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);align-items:center;gap:clamp(32px,5vw,84px);min-height:min(780px,calc(100vh - 124px));padding:44px clamp(28px,5vw,84px);overflow:hidden;border:1px solid #ffffffb3;border-radius:44px;background:radial-gradient(70% 90% at 0% 0%,color-mix(in srgb,var(--a) 34%,#fff),transparent 78%),linear-gradient(135deg,color-mix(in srgb,var(--a) 17%,#fff),color-mix(in srgb,var(--b) 32%,#fff));box-shadow:0 -10px 40px -30px #0a0f1f59}
 .band.flip .pic{order:2}
 .pic{display:grid;place-items:center;min-width:0}
 .band .duo{max-width:700px}
@@ -52,6 +52,7 @@
 .facts dd{color:#353d55;font-size:14px;line-height:1.5}
 @media (min-width:1041px) and (min-height:780px){.band{position:sticky;top:104px}}
 .six{grid-column:span 6}
+@media (min-width:1041px){#autoops .shot{min-height:420px}}
 
 /* Closing */
 .end{margin:clamp(72px,9vw,128px) 18px 18px;padding:clamp(64px,9vw,130px) 24px;border-radius:44px;background:radial-gradient(50% 80% at 12% 100%,#2b63ff,transparent 72%),radial-gradient(46% 80% at 90% 0%,#7c3aed,transparent 72%),#0a0f1f;color:#d3daf0;text-align:center}
@@ -77,6 +78,7 @@ footer{border:0}
   .isle{display:grid;grid-template-columns:1fr auto auto;grid-template-rows:auto 0fr;gap:0 8px;width:100%;max-width:520px;padding:8px 8px 8px 16px;border-radius:32px;transition:grid-template-rows .45s cubic-bezier(.2,.9,.2,1)}
   .isle.open{grid-template-rows:auto 1fr;background:linear-gradient(180deg,#1b2240,#0a0f1f)}
   .isle .brand{margin:0}
+  .isle .brand span{display:inline}
   .cv{min-height:46px;padding:0 20px}
   .burger{position:relative;display:block;order:1;width:46px;height:46px;padding:0;border:0;border-radius:50%;background:#ffffff1f}
   .burger i{position:absolute;left:14px;top:22px;width:18px;height:2px;border-radius:2px;background:#fff;transition:transform .35s cubic-bezier(.3,1.2,.4,1)}
@@ -84,7 +86,7 @@ footer{border:0}
   .burger i:last-child{transform:translateY(3.500px)}
   .open .burger i:first-child{transform:rotate(45deg)}
   .open .burger i:last-child{transform:rotate(-45deg)}
-  .drop{grid-column:1/-1;order:2;min-height:0;overflow:hidden;visibility:hidden;transition:visibility .45s}
+  .drop{grid-column:1/-1;order:2;align-self:stretch;min-height:0;overflow:hidden;visibility:hidden;transition:visibility .45s}
   .open .drop{visibility:visible}
   .drop>div{display:block;padding:14px 8px 10px 0}
   .isle nav{display:block;padding:0;border-radius:0;background:none}
